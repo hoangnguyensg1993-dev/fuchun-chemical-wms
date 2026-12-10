@@ -3302,6 +3302,11 @@
     @media (max-width: 600px) {
       .form-grid-2 { grid-template-columns: 1fr; }
     }
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
     .form-field label {
       font-size: 0.76rem;
       font-weight: 700;
@@ -5366,9 +5371,9 @@
 
               <div class="form-grid-2" style="margin-bottom:10px;">
                 <div class="form-field">
-                  <label style="display:flex; justify-content:space-between; align-items:center;">
-                    <span>Phân loại CMR, Sức Khỏe & Môi Trường</span>
-                    <span style="font-size:0.66rem; color:#2563eb; background:#eff6ff; border:1px solid #bfdbfe; padding:1px 6px; border-radius:999px; font-weight:700;">Tự động tổng hợp</span>
+                  <label style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                    <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Phân loại CMR, Sức Khỏe & Môi Trường</span>
+                    <span style="font-size:0.65rem; color:#2563eb; background:#eff6ff; border:1px solid #bfdbfe; padding:1px 6px; border-radius:999px; font-weight:700; white-space:nowrap; flex-shrink:0;">Tự động tổng hợp</span>
                   </label>
                   <div class="form-select-wrap" id="wrap-fCmr" data-icon="biohazard">
                     <select id="fCmr" onchange="syncAllFormSelects()">
