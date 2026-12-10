@@ -386,6 +386,54 @@
       cursor: pointer;
     }
 
+    /* ================= LANGUAGE SWITCHER (VIETNAM & USA FLAGS) ================= */
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #f1f5f9;
+      padding: 3.5px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+      margin-right: 4px;
+    }
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4.5px 9px;
+      border-radius: 7px;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: #475569;
+      font-size: 0.74rem;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .lang-btn svg.flag-svg {
+      width: 20px;
+      height: 14px;
+      border-radius: 2.5px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+      flex-shrink: 0;
+      display: block;
+    }
+    .lang-btn:hover:not(.active) {
+      background: rgba(255, 255, 255, 0.85);
+      color: #0f172a;
+      transform: translateY(-1px);
+    }
+    .lang-btn.active {
+      background: #ffffff;
+      color: #1d4ed8;
+      border-color: #2563eb;
+      box-shadow: 0 2px 7px rgba(37, 99, 235, 0.24);
+      transform: translateY(-0.5px);
+    }
+
     /* ================= GLOBAL COMMAND SEARCH (PRO UPGRADE) ================= */
     .global-search {
       position: relative;
@@ -3577,11 +3625,64 @@
       .kpi-ribbon { grid-template-columns: repeat(2, 1fr); }
     }
 
+    /* MENU CHỌN KHỔ IN TEM GHS (A5 x2 / TIÊU CHUẨN x12) */
+    .print-ghs-dropdown-wrap {
+      position: relative;
+      display: inline-flex;
+    }
+    .print-ghs-menu {
+      position: absolute;
+      top: calc(100% + 7px);
+      right: 0;
+      width: 295px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 6px;
+      box-shadow: 0 20px 38px -8px rgba(15, 23, 42, 0.35), 0 4px 12px rgba(15, 23, 42, 0.12);
+      z-index: 1200;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .print-ghs-menu.open {
+      display: flex;
+      animation: dropFadeIn 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .print-ghs-opt {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      background: #ffffff;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .print-ghs-opt:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      transform: translateX(2px);
+    }
+    .print-ghs-opt-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
     /* PRINT GHS LABEL & PDF REPORT STYLES */
     @media print {
       @page {
-        size: A4 landscape;
-        margin: 5mm 8mm;
+        margin: 6mm 7mm;
       }
       html, body {
         width: auto !important;
@@ -3627,6 +3728,38 @@
         font-family: 'Inter', sans-serif;
       }
 
+      /* LƯỚI ĐƯỜNG BẾ 2 TEM GHS KHỔ A5 NGANG TRÊN TỜ A4 DỌC (194.0mm x 136.0mm / TEM) */
+      .ghs-diecut-sheet-a5 {
+        width: 194mm;
+        height: 272mm;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 194mm;
+        grid-template-rows: repeat(2, 136mm);
+        border-top: 1.2px dashed #334155;
+        border-left: 1.2px dashed #334155;
+        box-sizing: border-box;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      .ghs-diecut-cell-a5 {
+        width: 194mm;
+        height: 136mm;
+        border-right: 1.2px dashed #334155;
+        border-bottom: 1.2px dashed #334155;
+        padding: 2.5mm;
+        box-sizing: border-box;
+        background: #ffffff;
+        font-family: 'Inter', sans-serif;
+        overflow: hidden;
+      }
+      /* Phóng đại đồng tỷ lệ khung tem chuẩn lên vừa khít 189x131mm (khổ A5 nằm ngang) */
+      .ghs-a5-scaler {
+        width: 80.42mm;
+        height: 55.74mm;
+        transform: scale(2.35);
+        transform-origin: top left;
+      }
       /* GIAO DIỆN TEM NHÃN CÔNG NGHIỆP 3 TẦNG (EXECUTIVE GHS LABEL) */
       .ghs-exec-card {
         width: 100%;
@@ -4246,10 +4379,35 @@
       </div>
 
       <div class="topbar-actions">
+        <!-- BỘ CHUYỂN ĐỔI NGÔN NGỮ VIỆT NAM / MỸ -->
+        <div class="lang-switcher" role="group" aria-label="Language Switcher">
+          <button type="button" id="btnLangVI" class="lang-btn active" onclick="setLanguage('vi')" title="Tiếng Việt (Vietnamese)">
+            <svg class="flag-svg" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg">
+              <rect width="30" height="20" fill="#da251d"/>
+              <polygon points="15,4 16.76,9.41 22.45,9.41 17.85,12.76 19.61,18.17 15,14.82 10.39,18.17 12.15,12.76 7.55,9.41 13.24,9.41" fill="#ffff00"/>
+            </svg>
+            <span>VI</span>
+          </button>
+          <button type="button" id="btnLangEN" class="lang-btn" onclick="setLanguage('en')" title="English (US)">
+            <svg class="flag-svg" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg">
+              <rect width="30" height="20" fill="#b22234"/>
+              <path d="M0,2.31H30M0,5.38H30M0,8.46H30M0,11.54H30M0,14.62H30M0,17.69H30" stroke="#ffffff" stroke-width="1.54"/>
+              <rect width="12.5" height="10.77" fill="#3c3b6e"/>
+              <g fill="#ffffff">
+                <circle cx="2.2" cy="2.1" r="0.65"/><circle cx="5.2" cy="2.1" r="0.65"/><circle cx="8.2" cy="2.1" r="0.65"/><circle cx="10.8" cy="2.1" r="0.65"/>
+                <circle cx="3.7" cy="4.2" r="0.65"/><circle cx="6.7" cy="4.2" r="0.65"/><circle cx="9.7" cy="4.2" r="0.65"/>
+                <circle cx="2.2" cy="6.3" r="0.65"/><circle cx="5.2" cy="6.3" r="0.65"/><circle cx="8.2" cy="6.3" r="0.65"/><circle cx="10.8" cy="6.3" r="0.65"/>
+                <circle cx="3.7" cy="8.4" r="0.65"/><circle cx="6.7" cy="8.4" r="0.65"/><circle cx="9.7" cy="8.4" r="0.65"/>
+              </g>
+            </svg>
+            <span>EN</span>
+          </button>
+        </div>
+
         <button class="btn btn-primary" onclick="resetData()" title="Xóa toàn bộ danh sách để nhập mới từ đầu">
           <i data-lucide="rotate-ccw"></i> Xóa tất cả
         </button>
-        <button class="btn btn-primary" onclick="exportPDF()" title="Xuất báo cáo danh mục hóa chất trực quan khổ A4 ngang (PDF)">
+        <button class="btn btn-primary" onclick="openPdfExportModal()" title="Tùy chọn các cột nội dung & xuất báo cáo danh mục hóa chất (PDF)">
           <i data-lucide="file-down"></i> Xuất PDF
         </button>
         <button class="btn btn-primary" onclick="exportTXT()" title="Xuất toàn bộ dữ liệu hóa chất ra file .txt để lưu trữ hoặc chuyển sang máy khác">
@@ -4763,7 +4921,7 @@
               <div>
                 <h3 style="font-size:1.01rem; font-weight:800; display:flex; align-items:center; gap:7px; color:var(--text);">
                   <i data-lucide="shield-alert" style="width:18px; height:18px; color:var(--danger);"></i>
-                  Cảnh báo phản ứng chéo đặc biệt
+                  <span>Cảnh báo phản ứng chéo đặc biệt</span>
                 </h3>
                 <p style="font-size:0.77rem; color:var(--muted); margin-top:2px;">Nhấp vào từng thẻ để nạp nhanh cặp mẫu sang bộ kiểm tra.</p>
               </div>
@@ -4829,9 +4987,36 @@
         <button class="btn btn-secondary btn-sm" id="btnDrawerEdit" title="Chỉnh sửa thông tin" style="border-color:rgba(255,255,255,0.45); box-shadow:0 2px 6px rgba(5,32,97,0.25);">
           <i data-lucide="pencil"></i> Chỉnh sửa
         </button>
-        <button class="btn btn-primary btn-sm" id="btnDrawerPrint" title="In tem nhãn phụ GHS dán can chiết" style="border-color:rgba(255,255,255,0.45); box-shadow:0 2px 6px rgba(5,32,97,0.25);">
-          <i data-lucide="printer"></i> In tem GHS
-        </button>
+        <div class="print-ghs-dropdown-wrap" id="printGhsDropdownWrap">
+          <button type="button" class="btn btn-primary btn-sm" id="btnDrawerPrint" onclick="togglePrintGhsMenu(event)" title="Chọn khổ tem nhãn phụ GHS để in" style="border-color:rgba(255,255,255,0.45); box-shadow:0 2px 6px rgba(5,32,97,0.25);">
+            <i data-lucide="printer"></i>
+            <span>In tem GHS</span>
+            <i data-lucide="chevron-down" style="width:13px; height:13px; margin-left:1px;"></i>
+          </button>
+          <div class="print-ghs-menu" id="printGhsMenu">
+            <div style="padding:4px 9px 6px; font-size:0.68rem; font-weight:800; text-transform:uppercase; color:#64748b; border-bottom:1px dashed #e2e8f0; letter-spacing:0.03em;">
+              Chọn định dạng khổ giấy in tem
+            </div>
+            <button type="button" class="print-ghs-opt" id="optPrintA5">
+              <span class="print-ghs-opt-icon" style="background:#dbeafe; color:#1d4ed8;">
+                <i data-lucide="rows-2" style="width:17px; height:17px;"></i>
+              </span>
+              <div>
+                <div style="font-size:0.81rem; font-weight:800; color:#0f172a;">1. Khổ A5 ngang (2 tem trên/dưới • A4 dọc)</div>
+                <div style="font-size:0.71rem; color:#475569; margin-top:2px; line-height:1.35;">Kích thước lớn <b>196 × 138 mm</b>/tem xếp dọc 2 tầng. Chữ to rõ nét dán phuy lớn (Drum), kệ kho.</div>
+              </div>
+            </button>
+            <button type="button" class="print-ghs-opt" id="optPrintStd">
+              <span class="print-ghs-opt-icon" style="background:#ecfdf5; color:#059669;">
+                <i data-lucide="layout-grid" style="width:17px; height:17px;"></i>
+              </span>
+              <div>
+                <div style="font-size:0.81rem; font-weight:800; color:#0f172a;">2. Khổ tiêu chuẩn (12 tem / tờ A4)</div>
+                <div style="font-size:0.71rem; color:#475569; margin-top:2px; line-height:1.35;">Kích thước <b>80 × 50 mm</b>/tem (3×4). Dán can chiết, chai lọ & hộp nhỏ.</div>
+              </div>
+            </button>
+          </div>
+        </div>
         <button class="close-icon-btn" onclick="closeDrawer()" title="Đóng (ESC)" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.3);">&times;</button>
       </div>
     </div>
@@ -5892,6 +6077,142 @@
       </div>
     </div>
     <div class="std-matrix-wrap" id="stdMatrixContainer"></div>
+  </div>
+</div>
+
+<!-- PDF EXPORT OPTIONS MODAL -->
+<div class="modal-backdrop" id="pdfExportModal" onclick="if(event.target.id==='pdfExportModal') closeModal('pdfExportModal')">
+  <div class="modal-box" style="max-width: 820px; padding: 0; overflow: hidden; border-radius: 16px;">
+    <div class="chem-modal-header">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div style="width:38px; height:38px; border-radius:10px; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.32); display:flex; align-items:center; justify-content:center; color:#ffffff; flex-shrink:0;">
+          <i data-lucide="file-sliders" style="width:20px; height:20px;"></i>
+        </div>
+        <div>
+          <h2>Tùy Chọn Nội Dung Xuất Báo Cáo PDF</h2>
+          <p>Lựa chọn các cột dữ liệu, phạm vi hóa chất và định dạng trang trước khi xuất file PDF</p>
+        </div>
+      </div>
+      <button type="button" class="close-icon-btn" onclick="closeModal('pdfExportModal')" title="Đóng (ESC)" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.3);">&times;</button>
+    </div>
+
+    <div class="chem-modal-body" style="display:flex; flex-direction:column; gap:14px;">
+      <!-- 1. PHẠM VI DỮ LIỆU & KHỔ GIẤY -->
+      <div class="form-section-card" style="padding:13px 16px;">
+        <div class="form-section-title" style="margin-bottom:10px;">
+          <span style="display:flex; align-items:center; gap:7px;">
+            <i data-lucide="database" style="width:15px; height:15px; color:var(--primary);"></i>
+            1. Phạm vi dữ liệu & Định dạng trang in
+          </span>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+          <div style="background:#f8fafc; border:1px solid var(--border-strong); border-radius:10px; padding:9px 11px;">
+            <div style="font-size:0.74rem; font-weight:700; color:var(--text-secondary); margin-bottom:6px;">Nguồn dữ liệu hóa chất:</div>
+            <div style="display:flex; flex-direction:column; gap:6px; font-size:0.78rem;">
+              <label style="display:flex; align-items:center; gap:7px; cursor:pointer;">
+                <input type="radio" name="pdfScope" value="FILTERED" checked style="accent-color:var(--primary);" />
+                <span>Danh sách đang lọc trên bảng (<strong id="pdfFilteredCount">0</strong> mã)</span>
+              </label>
+              <label style="display:flex; align-items:center; gap:7px; cursor:pointer;">
+                <input type="radio" name="pdfScope" value="ALL" style="accent-color:var(--primary);" />
+                <span>Toàn bộ danh mục trong kho (<strong id="pdfTotalCount">0</strong> mã)</span>
+              </label>
+            </div>
+          </div>
+
+          <div style="background:#f8fafc; border:1px solid var(--border-strong); border-radius:10px; padding:9px 11px;">
+            <div style="font-size:0.74rem; font-weight:700; color:var(--text-secondary); margin-bottom:6px;">Khổ giấy & Chân trang ký duyệt:</div>
+            <div style="display:flex; flex-direction:column; gap:6px; font-size:0.78rem;">
+              <div style="display:flex; gap:14px;">
+                <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                  <input type="radio" name="pdfOrient" value="landscape" checked style="accent-color:var(--primary);" />
+                  <span>Khổ A4 Ngang</span>
+                </label>
+                <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                  <input type="radio" name="pdfOrient" value="portrait" style="accent-color:var(--primary);" />
+                  <span>Khổ A4 Dọc</span>
+                </label>
+              </div>
+              <label style="display:flex; align-items:center; gap:7px; cursor:pointer; margin-top:2px;">
+                <input type="checkbox" id="pdfIncludeSign" checked style="accent-color:var(--primary);" />
+                <span>Hiển thị khung chữ ký xác nhận (Thủ kho & HSE)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. LỰA CHỌN CÁC CỘT NỘI DUNG MUỐN XUẤT -->
+      <div class="form-section-card" style="padding:13px 16px;">
+        <div class="form-section-title" style="margin-bottom:10px;">
+          <span style="display:flex; align-items:center; gap:7px;">
+            <i data-lucide="columns-3" style="width:15px; height:15px; color:#059669;"></i>
+            2. Chọn các cột nội dung muốn xuất (<span id="pdfSelectedColCount">12</span>/12 cột)
+          </span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 9px; font-size:0.72rem;" onclick="toggleAllPdfCols(true)">Chọn tất cả</button>
+            <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 9px; font-size:0.72rem;" onclick="selectCompactPdfCols()">Mẫu gọn (8 cột)</button>
+            <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 9px; font-size:0.72rem;" onclick="toggleAllPdfCols(false)">Bỏ chọn</button>
+          </div>
+        </div>
+
+        <div id="pdfColCheckGrid" style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px;">
+          <label class="ghs-check-card" style="padding:7px 9px; font-size:0.78rem;">
+            <input type="checkbox" name="pdfCol" value="stt" checked onchange="updatePdfColCounter()"> <span>1. Số thứ tự (STT)</span>
+          </label>
+          <label class="ghs-check-card" style="padding:7px 9px; font-size:0.78rem;">
+            <input type="checkbox" name="pdfCol" value="customer" checked onchange="updatePdfColCounter()"> <span>2. Khách hàng (Logo)</span>
+          </label>
+          <label class="ghs-check-card" style="padding:7px 9px; font-size:0.78rem;">
+            <input type="checkbox" name="pdfCol" value="fc" checked onchange="updatePdfColCounter()"> <span>3. Mã FC & Trạng thái</span>
+          </label>
+          <label class="ghs-check-card" style="padding:7px 9px; font-size:0.78rem;">
+            <input type="checkbox" name="pdfCol" value="name" checked onchange="updatePdfColCounter()"> <span>4. Tên hóa chất & Đặc tính</span>
+          </label>
+          <label class="ghs-check-card" style="padding:7px 9px; font-size:0.78rem;">
+            <input type="checkbox" name="pdfCol" value="zone" checked onchange="updatePdfColCounter()"> <span>5. Khu lưu trữ & Bộ phận</span>
+          </label>
+          <label class="ghs-check-card" style="padding:7px 9px; font-size:0.78rem;">
+            <input type="checkbox" name="pdfCol" value="ghs" checked onchange="updatePdfColCounter()"> <span>6. Biển báo nguy hại GHS</span>
+          </label>
+          <label class="ghs-check-card" style="padding:7px 9px; font-size:0.78rem;">
+            <input type="checkbox" name="pdfCol" value="risk" checked onchange="updatePdfColCounter()"> <span>7. Điểm đánh giá Rủi ro</span>
+          </label>
+          <label class="ghs-check-card" style="padding:7px 9px; font-size:0.78rem;">
+            <input type="checkbox" name="pdfCol" value="msds" checked onchange="updatePdfColCounter()"> <span>8. Hạn MSDS (Chu kỳ 3 năm)</span>
+          </label>
+          <label class="ghs-check-card" style="padding:7px 9px; font-size:0.78rem;">
+            <input type="checkbox" name="pdfCol" value="comp" checked onchange="updatePdfColCounter()"> <span>9. Thành phần & Số CAS</span>
+          </label>
+          <label class="ghs-check-card" style="padding:7px 9px; font-size:0.78rem;">
+            <input type="checkbox" name="pdfCol" value="hazard" checked onchange="updatePdfColCounter()"> <span>10. Cảnh báo nguy hiểm gốc</span>
+          </label>
+          <label class="ghs-check-card" style="padding:7px 9px; font-size:0.78rem;">
+            <input type="checkbox" name="pdfCol" value="ppe" checked onchange="updatePdfColCounter()"> <span>11. Bảo hộ PPE (ISO 7010)</span>
+          </label>
+          <label class="ghs-check-card" style="padding:7px 9px; font-size:0.78rem;">
+            <input type="checkbox" name="pdfCol" value="pack" checked onchange="updatePdfColCounter()"> <span>12. Quy cách / Kho / NCC</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="chem-modal-footer">
+      <div style="font-size:0.75rem; color:var(--muted); display:flex; align-items:center; gap:6px;">
+        <i data-lucide="info" style="width:14px; height:14px; color:var(--primary);"></i>
+        <span>Bảng PDF sẽ tự động co giãn độ rộng vừa khít với các cột bạn đã chọn.</span>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="btn-modal-cancel" onclick="closeModal('pdfExportModal')">
+          <i data-lucide="x" style="width:15px; height:15px;"></i>
+          <span>Hủy bỏ</span>
+        </button>
+        <button type="button" class="btn-modal-save" onclick="confirmExportPDF()">
+          <i data-lucide="printer" style="width:15.5px; height:15.5px;"></i>
+          <span>Tiến hành xuất PDF</span>
+        </button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -8115,7 +8436,15 @@ function openDrawer(stt) {
   renderTable();
   lucide.createIcons();
   document.getElementById('btnDrawerEdit').onclick = () => openEditModal(stt);
-  document.getElementById('btnDrawerPrint').onclick = () => printGhsSecondaryLabel(stt);
+  document.getElementById('printGhsMenu')?.classList.remove('open');
+  document.getElementById('optPrintA5').onclick = () => {
+    document.getElementById('printGhsMenu')?.classList.remove('open');
+    printGhsSecondaryLabel(stt, 'A5_2');
+  };
+  document.getElementById('optPrintStd').onclick = () => {
+    document.getElementById('printGhsMenu')?.classList.remove('open');
+    printGhsSecondaryLabel(stt, 'STD_12');
+  };
   const z = classifyZone(c);
   const msdsInfo = getMsdsStatus(c);
   const risk = calculateRisk(c);
@@ -8543,7 +8872,31 @@ function copyCasNumber(casText, btnEl) {
     }, 1500);
   });
 }
-function printGhsSecondaryLabel(stt) {
+function togglePrintGhsMenu(e) {
+  if (e) e.stopPropagation();
+  const menu = document.getElementById('printGhsMenu');
+  if (menu) menu.classList.toggle('open');
+}
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('#printGhsDropdownWrap')) {
+    document.getElementById('printGhsMenu')?.classList.remove('open');
+  }
+});
+
+function setPrintPageOrientation(orientation = 'landscape') {
+  let styleTag = document.getElementById('dynamicPrintPageStyle');
+  if (!styleTag) {
+    styleTag = document.createElement('style');
+    styleTag.id = 'dynamicPrintPageStyle';
+    document.head.appendChild(styleTag);
+  }
+  styleTag.textContent = orientation === 'portrait'
+    ? '@page { size: A4 portrait !important; margin: 7mm 6mm !important; }'
+    : '@page { size: A4 landscape !important; margin: 5mm 8mm !important; }';
+}
+
+function printGhsSecondaryLabel(stt, layoutMode = 'STD_12') {
   const c = chemicals.find(x => x.stt === stt);
   if (!c) return;
   const z = classifyZone(c);
@@ -8721,14 +9074,31 @@ function printGhsSecondaryLabel(stt) {
     </div>
   `;
 
-  // Tạo đủ 12 con tem (3 cột x 4 hàng = 12 tem 80.0mm x 50.0mm) trên 1 tờ A4 ngang
-  const twelveLabelsHtml = Array.from({ length: 12 }, () => singleLabelHtml).join('');
-
   const printArea = document.getElementById('printLabelArea');
   printArea.style.display = 'block';
-  printArea.innerHTML = `<div class="ghs-diecut-sheet">${twelveLabelsHtml}</div>`;
 
-  showToast(`Đang mở bản in 12 tem GHS chuẩn công nghiệp (80.0 × 50.0 mm)...`);
+  if (layoutMode === 'A5_2') {
+    setPrintPageOrientation('portrait');
+    // Tạo 2 con tem khổ A5 ngang (196.0mm x 138.0mm / tem) xếp trên & dưới trên 1 tờ A4 dọc
+    const innerCardOnly = singleLabelHtml
+      .replace('<div class="ghs-diecut-cell">', '')
+      .replace(/<\/div>\s*$/, '');
+    const a5CellHtml = `
+      <div class="ghs-diecut-cell-a5">
+        <div class="ghs-a5-scaler">${innerCardOnly}</div>
+      </div>
+    `;
+    const twoA5LabelsHtml = a5CellHtml + a5CellHtml;
+    printArea.innerHTML = `<div class="ghs-diecut-sheet-a5">${twoA5LabelsHtml}</div>`;
+    showToast(`Đang mở bản in 2 tem GHS khổ A5 ngang trên tờ A4 dọc (196 × 138 mm)...`);
+  } else {
+    setPrintPageOrientation('landscape');
+    // Tạo đủ 12 con tem (3 cột x 4 hàng = 12 tem 80.0mm x 50.0mm) trên 1 tờ A4 ngang
+    const twelveLabelsHtml = Array.from({ length: 12 }, () => singleLabelHtml).join('');
+    printArea.innerHTML = `<div class="ghs-diecut-sheet">${twelveLabelsHtml}</div>`;
+    showToast(`Đang mở bản in 12 tem GHS chuẩn công nghiệp (80.0 × 50.0 mm)...`);
+  }
+
   const originalTitle = document.title;
   // Lọc bỏ ký tự đặc biệt không hợp lệ trong tên file (như dấu / trong "15KG /THÙNG")
   const safeFileName = (c.name || c.fc || 'Tem_GHS')
@@ -8743,6 +9113,7 @@ function printGhsSecondaryLabel(stt) {
       document.title = originalTitle;
       printArea.style.display = 'none';
       printArea.innerHTML = '';
+      setPrintPageOrientation('landscape');
     }, 400);
   }, 200);
 } 
@@ -9459,6 +9830,7 @@ document.addEventListener('keydown', (e) => {
     closeModal('hazardGroupsModal');
     closeModal('chemRisksModal');
     closeModal('drumDisposalModal');
+    closeModal('pdfExportModal');
   }
 });
 function showToast(msg) {
@@ -9561,27 +9933,121 @@ function importTXT(event) {
   reader.readAsText(file, 'UTF-8');
 }
 
-function exportPDF() {
-  const list = getFilteredData();
+function openPdfExportModal() {
+  const filteredLen = getFilteredData().length;
+  const totalLen = chemicals.length;
+  if (!totalLen) {
+    alert(currentLang === 'en'
+      ? 'Inventory is currently empty. Please add chemicals before exporting PDF!'
+      : 'Danh mục hiện đang trống, chưa có dữ liệu hóa chất để xuất báo cáo PDF!');
+    return;
+  }
+  const fCountEl = document.getElementById('pdfFilteredCount');
+  const tCountEl = document.getElementById('pdfTotalCount');
+  if (fCountEl) fCountEl.textContent = filteredLen;
+  if (tCountEl) tCountEl.textContent = totalLen;
+
+  // Nếu bộ lọc đang trả về 0 kết quả thì tự động chuyển sang chọn Toàn bộ kho
+  const scopeRadios = document.querySelectorAll('input[name="pdfScope"]');
+  scopeRadios.forEach(rb => {
+    if (filteredLen === 0 && rb.value === 'ALL') rb.checked = true;
+    if (filteredLen > 0 && rb.value === 'FILTERED') rb.checked = true;
+  });
+
+  updatePdfColCounter();
+  document.getElementById('pdfExportModal').classList.add('open');
+  if (typeof applyLanguageToDOM === 'function' && currentLang === 'en') {
+    applyLanguageToDOM('en');
+  }
+  lucide.createIcons();
+}
+
+function updatePdfColCounter() {
+  const checkedCount = document.querySelectorAll('input[name="pdfCol"]:checked').length;
+  const badge = document.getElementById('pdfSelectedColCount');
+  if (badge) badge.textContent = checkedCount;
+}
+
+function toggleAllPdfCols(checkedState) {
+  document.querySelectorAll('input[name="pdfCol"]').forEach(cb => {
+    cb.checked = checkedState;
+  });
+  updatePdfColCounter();
+}
+
+function selectCompactPdfCols() {
+  const compactKeys = ['stt', 'customer', 'fc', 'name', 'zone', 'ghs', 'risk', 'msds'];
+  document.querySelectorAll('input[name="pdfCol"]').forEach(cb => {
+    cb.checked = compactKeys.includes(cb.value);
+  });
+  updatePdfColCounter();
+}
+
+function confirmExportPDF() {
+  const selectedCols = Array.from(document.querySelectorAll('input[name="pdfCol"]:checked')).map(cb => cb.value);
+  if (!selectedCols.length) {
+    alert(currentLang === 'en'
+      ? 'Please select at least 1 column to export!'
+      : 'Vui lòng tích chọn ít nhất 1 cột nội dung để xuất PDF!');
+    return;
+  }
+  const scopeVal = document.querySelector('input[name="pdfScope"]:checked')?.value || 'FILTERED';
+  const orientVal = document.querySelector('input[name="pdfOrient"]:checked')?.value || 'landscape';
+  const includeSign = document.getElementById('pdfIncludeSign')?.checked !== false;
+
+  closeModal('pdfExportModal');
+  exportPDF({ selectedCols, scope: scopeVal, orientation: orientVal, includeSign });
+}
+
+function exportPDF(options = {}) {
+  const selectedCols = options.selectedCols || ['stt', 'customer', 'fc', 'name', 'zone', 'ghs', 'risk', 'msds', 'comp', 'hazard', 'ppe', 'pack'];
+  const scope = options.scope || 'FILTERED';
+  const orientation = options.orientation || 'landscape';
+  const includeSign = options.includeSign !== false;
+  const hasCol = (key) => selectedCols.includes(key);
+
+  const list = scope === 'ALL' ? [...chemicals] : getFilteredData();
   if (!list.length) {
-    alert('Danh sách hiện đang trống, không có dữ liệu hóa chất để xuất báo cáo PDF!');
+    alert(currentLang === 'en'
+      ? 'The selected chemical list is empty!'
+      : 'Danh sách hóa chất được chọn hiện đang trống, không có dữ liệu để xuất báo cáo PDF!');
     return;
   }
 
-  const nowStr = new Date().toLocaleString('vi-VN', {
+  setPrintPageOrientation(orientation);
+  const isEn = currentLang === 'en';
+  const nowStr = new Date().toLocaleString(isEn ? 'en-US' : 'vi-VN', {
     day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
   });
-  const modeText = riskMode === 'SEP' ? 'Mở rộng SEP (S×P×E)' : 'Cơ bản (H×E)';
-  // Thống kê nhanh theo từng phân khu trên tập dữ liệu đang xuất
+  const modeText = riskMode === 'SEP'
+    ? (isEn ? 'Extended SEP (S×P×E)' : 'Mở rộng SEP (S×P×E)')
+    : (isEn ? 'Basic (H×E)' : 'Cơ bản (H×E)');
+
   const zoneCounts = { ZONE_A: 0, ZONE_B: 0, ZONE_C: 0, ZONE_D: 0, ZONE_E: 0 };
   list.forEach(c => zoneCounts[classifyZone(c).id]++);
+
+  const headersHtml = [
+    hasCol('stt')      ? `<th style="text-align:center;">${isEn ? 'No.' : 'STT'}</th>` : '',
+    hasCol('customer') ? `<th>${isEn ? 'Customer' : 'Khách hàng'}</th>` : '',
+    hasCol('fc')       ? `<th>${isEn ? 'FC Code' : 'Mã FC'}</th>` : '',
+    hasCol('name')     ? `<th>${isEn ? 'Chemical Name & Specs' : 'Tên hóa chất & Đặc tính'}</th>` : '',
+    hasCol('zone')     ? `<th>${isEn ? 'Storage Zone' : 'Khu lưu trữ'}</th>` : '',
+    hasCol('ghs')      ? `<th>${isEn ? 'GHS Hazard Pictograms' : 'Biển báo nguy hại GHS'}</th>` : '',
+    hasCol('risk')     ? `<th style="text-align:center;">${isEn ? 'Risk' : 'Rủi ro'}</th>` : '',
+    hasCol('msds')     ? `<th>${isEn ? 'MSDS Expiry (3-Yr)' : 'Hạn MSDS (3 năm)'}</th>` : '',
+    hasCol('comp')     ? `<th>${isEn ? 'Components & CAS No.' : 'Thành phần & Số CAS'}</th>` : '',
+    hasCol('hazard')   ? `<th>${isEn ? 'Hazard Statements (MSDS)' : 'Cảnh báo nguy hiểm gốc (MSDS / GHS)'}</th>` : '',
+    hasCol('ppe')      ? `<th>${isEn ? 'PPE (ISO 7010)' : 'Bảo hộ PPE (ISO 7010)'}</th>` : '',
+    hasCol('pack')     ? `<th>${isEn ? 'Pack / Location / Supplier' : 'Quy cách / Kho / NCC'}</th>` : ''
+  ].join('');
+
   const rowsHtml = list.map((c, idx) => {
     const z = classifyZone(c);
     const msdsInfo = getMsdsStatus(c);
     const rk = calculateRisk(c);
     const pictoKeys = getPictogramKeysForChem(c);
     const ppeItems = getPpeItemsForChem(c);
-    // Logo khách hàng
+
     const custHtml = (c.customers && c.customers.length)
       ? `<div style="display:flex; flex-wrap:wrap; gap:3px; align-items:center;">` + c.customers.map(cust => {
           const src = CUSTOMER_LOGOS[cust.trim().toLowerCase()];
@@ -9590,144 +10056,147 @@ function exportPDF() {
             : `<span style="font-size:8px; font-weight:700; background:#e0f2fe; color:#0369a1; padding:1px 4px; border-radius:3px;">${esc(cust)}</span>`;
         }).join('') + `</div>`
       : `<span style="color:#94a3b8;">-</span>`;
-    // Hình thoi GHS + nhãn ngắn
+
     const ghsImgHtml = pictoKeys.length
       ? `<div style="display:flex; gap:3px; flex-wrap:wrap; margin-bottom:2px;">` +
         pictoKeys.map(k => `<img src="IMAGE/${esc(k)}.png" alt="${esc(k)}" style="width:24px; height:24px; object-fit:contain;" />`).join('') +
         `</div>`
       : '';
     const ghsLabelHtml = c.ghs.length
-      ? c.ghs.map(g => `<span style="display:inline-block; font-size:7.8px; font-weight:700; padding:1px 4px; border-radius:3px; background:#f1f5f9; border:1px solid #cbd5e1; margin:1px 2px 0 0;">${esc(g)}</span>`).join('')
-      : `<span style="font-size:8px; color:#64748b;">Không nhãn GHS</span>`;
-    // Biểu tượng PPE ISO 7010
+      ? c.ghs.map(g => `<span style="display:inline-block; font-size:7.8px; font-weight:700; padding:1px 4px; border-radius:3px; background:#f1f5f9; border:1px solid #cbd5e1; margin:1px 2px 0 0;">${esc(isEn ? translateTextValue(g, 'en') : g)}</span>`).join('')
+      : `<span style="font-size:8px; color:#64748b;">${isEn ? 'No GHS Label' : 'Không nhãn GHS'}</span>`;
+
     const ppeImgHtml = ppeItems.length
       ? `<div style="display:flex; gap:3px; flex-wrap:wrap; margin-bottom:2px;">` +
         ppeItems.map(p => `<img src="${esc(p.img)}" alt="${esc(p.code)}" title="${esc(p.label)}" style="width:20px; height:20px; object-fit:contain;" />`).join('') +
         `</div>`
       : '';
-    // Thành phần & Số CAS
+
     const compHtml = c.components.map(comp =>
       `<div style="font-size:8px; line-height:1.25;">• <b>${esc(comp.name)}</b> ${comp.conc ? `(${esc(comp.conc)})` : ''} <span style="font-family:'JetBrains Mono',monospace; font-size:7.5px; color:#334155;">[${esc(comp.cas || 'N/A')}]</span></div>`
     ).join('');
-    // Cảnh báo nguy hiểm gốc (MSDS / GHS)
+
     const hazardHtml = c.hazard
       ? `<div style="font-size:7.9px; color:#7f1d1d; background:#fef2f2; border-left:2.5px solid #dc2626; padding:3px 5px; border-radius:3px; line-height:1.3;">${esc(c.hazard)}</div>`
-      : `<span style="font-size:7.8px; color:#64748b; font-style:italic;">Chưa có mô tả chi tiết</span>`;
-    // Màu sắc ô Rủi ro & MSDS
+      : `<span style="font-size:7.8px; color:#64748b; font-style:italic;">${isEn ? 'No detailed description' : 'Chưa có mô tả chi tiết'}</span>`;
+
     const riskColor = rk.level === 'CRIT' ? '#b91c1c' : (rk.level === 'HIGH' ? '#c2410c' : (rk.level === 'MED' ? '#a16207' : '#047857'));
     const riskBg = rk.level === 'CRIT' ? '#fef2f2' : (rk.level === 'HIGH' ? '#fff7ed' : (rk.level === 'MED' ? '#fefce8' : '#ecfdf5'));
     const msdsColor = msdsInfo.cls === 'msds-expired' ? '#b91c1c' : (msdsInfo.cls === 'msds-due' ? '#b45309' : '#047857');
     const msdsBg = msdsInfo.cls === 'msds-expired' ? '#fef2f2' : (msdsInfo.cls === 'msds-due' ? '#fffbeb' : '#ecfdf5');
+
+    const zoneCodeTxt = isEn ? translateTextValue(z.code, 'en') : z.code;
+    const riskLblTxt = isEn ? translateTextValue(rk.label, 'en') : rk.label;
+    const msdsLblTxt = isEn ? translateTextValue(msdsInfo.label, 'en') : msdsInfo.label;
+
     return `
       <tr>
-        <td style="text-align:center; font-weight:700; width:24px;">${idx + 1}</td>
-        <td style="width:66px;">${custHtml}</td>
-        <td style="width:52px; font-family:'JetBrains Mono',monospace; font-weight:800; font-size:9px; color:#0f172a;">
+        ${hasCol('stt') ? `<td style="text-align:center; font-weight:700; width:24px;">${idx + 1}</td>` : ''}
+        ${hasCol('customer') ? `<td style="width:66px;">${custHtml}</td>` : ''}
+        ${hasCol('fc') ? `<td style="width:52px; font-family:'JetBrains Mono',monospace; font-weight:800; font-size:9px; color:#0f172a;">
           ${esc(c.fc)}
-          ${c.status ? `<div style="font-size:7.2px; color:#1d4ed8; font-family:Inter,sans-serif;">${esc(c.status)}</div>` : ''}
-        </td>
-        <td style="width:140px;">
+          ${c.status ? `<div style="font-size:7.2px; color:#1d4ed8; font-family:Inter,sans-serif;">${esc(isEn ? translateTextValue(c.status, 'en') : c.status)}</div>` : ''}
+        </td>` : ''}
+        ${hasCol('name') ? `<td>
           <div style="font-weight:700; color:#0f172a; font-size:8.6px;">${esc(c.name)}</div>
           <div style="font-size:7.6px; color:#475569; margin-top:2px;">${esc(c.appearance)} • ${esc(c.usage)} (${esc(c.freq)})</div>
-        </td>
-        <td style="width:80px;">
+        </td>` : ''}
+        ${hasCol('zone') ? `<td style="width:82px;">
           <span style="display:inline-block; padding:2px 4px; border-radius:4px; font-weight:800; font-size:7.8px; background:${z.bg}; color:${z.color}; border:1px solid ${z.border};">
-            ${z.code}
+            ${zoneCodeTxt}
           </span>
-          <div style="font-size:7.5px; color:#475569; margin-top:2px;">BP: <b>${esc(c.dept || 'KHO')}</b></div>
-        </td>
-        <td style="width:112px;">${ghsImgHtml}${ghsLabelHtml}</td>
-        <td style="width:70px; text-align:center;">
+          <div style="font-size:7.5px; color:#475569; margin-top:2px;">${isEn ? 'Dept' : 'BP'}: <b>${esc(c.dept || 'KHO')}</b></div>
+        </td>` : ''}
+        ${hasCol('ghs') ? `<td>${ghsImgHtml}${ghsLabelHtml}</td>` : ''}
+        ${hasCol('risk') ? `<td style="width:72px; text-align:center;">
           <div style="padding:2px 3px; border-radius:4px; font-weight:800; font-size:7.9px; background:${riskBg}; color:${riskColor}; border:1px solid ${riskColor};">
-            ${rk.score}đ • ${rk.label}
+            ${rk.score}${isEn ? ' pts' : 'đ'} • ${riskLblTxt}
           </div>
           <div style="font-size:7.4px; color:#475569; margin-top:2px;">
             ${rk.isSEP ? `S${rk.sVal}×P${rk.pFinal}×E${rk.eSep}` : `H${rk.h}×E${rk.finalE}`}
           </div>
-        </td>
-        <td style="width:76px;">
+        </td>` : ''}
+        ${hasCol('msds') ? `<td style="width:78px;">
           <div style="padding:2px 3px; border-radius:4px; font-weight:700; font-size:7.6px; background:${msdsBg}; color:${msdsColor}; border:1px solid ${msdsColor};">
-            ${msdsInfo.label}
+            ${msdsLblTxt}
           </div>
-          <div style="font-size:7.4px; color:#475569; margin-top:2px;">Hạn: <b>${msdsInfo.expiryStr}</b></div>
-        </td>
-        <td style="width:130px;">${compHtml}</td>
-        <td style="width:145px;">${hazardHtml}</td>
-        <td style="width:105px;">
+          <div style="font-size:7.4px; color:#475569; margin-top:2px;">${isEn ? 'Exp' : 'Hạn'}: <b>${msdsInfo.expiryStr}</b></div>
+        </td>` : ''}
+        ${hasCol('comp') ? `<td>${compHtml}</td>` : ''}
+        ${hasCol('hazard') ? `<td>${hazardHtml}</td>` : ''}
+        ${hasCol('ppe') ? `<td>
           ${ppeImgHtml}
           <div style="font-size:7.5px; color:#1e293b; line-height:1.25;">${esc(c.ppe)}</div>
-        </td>
-        <td style="width:92px; font-size:7.8px;">
-          <div><b>QC:</b> ${esc(c.quantity || '1 can')}</div>
-          <div><b>Kho:</b> ${esc(c.location.split(' (')[0])}</div>
-          <div><b>NCC:</b> ${esc(c.supplier || 'N/A')}</div>
-        </td>
+        </td>` : ''}
+        ${hasCol('pack') ? `<td style="width:94px; font-size:7.8px;">
+          <div><b>${isEn ? 'Pack' : 'QC'}:</b> ${esc(c.quantity || '1 can')}</div>
+          <div><b>${isEn ? 'Loc' : 'Kho'}:</b> ${esc(c.location.split(' (')[0])}</div>
+          <div><b>${isEn ? 'Supp' : 'NCC'}:</b> ${esc(c.supplier || 'N/A')}</div>
+        </td>` : ''}
       </tr>
     `;
   }).join('');
+
+  const signFooterHtml = includeSign ? `
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-top:12px; font-size:8.8px; color:#334155; page-break-inside:avoid;">
+      <div>
+        <b>${isEn ? 'Compliance Note:' : 'Ghi chú quy chuẩn:'}</b> ${isEn
+          ? 'Exported directly from FUCHUN CHEMICAL WMS (3-year MSDS cycle • GHS Hazard Classification • ISO 7010 PPE).'
+          : 'Tài liệu trích xuất trực tiếp từ hệ thống FUCHUN CHEMICAL WMS (Chu kỳ cập nhật MSDS 3 năm • Phân loại nguy hại GHS • Trang bị ISO 7010).'}
+      </div>
+      <div style="display:flex; gap:50px; text-align:center; padding-right:20px;">
+        <div><b>${isEn ? 'Prepared By' : 'Người lập biểu'}</b><br><span style="font-size:8px; color:#64748b;">(${isEn ? 'Signature & Full Name' : 'Ký & ghi rõ họ tên'})</span></div>
+        <div><b>${isEn ? 'Warehouse Keeper' : 'Thủ kho hóa chất'}</b><br><span style="font-size:8px; color:#64748b;">(${isEn ? 'Signature & Full Name' : 'Ký & ghi rõ họ tên'})</span></div>
+        <div><b>${isEn ? 'HSE Department' : 'Bộ phận An toàn (HSE)'}</b><br><span style="font-size:8px; color:#64748b;">(${isEn ? 'Reviewed & Approved' : 'Kiểm tra & phê duyệt'})</span></div>
+      </div>
+    </div>
+  ` : '';
+
   const printArea = document.getElementById('printLabelArea');
   printArea.style.display = 'block';
   printArea.innerHTML = `
     <div style="font-family:Inter, sans-serif; color:#0f172a; width:100%;">
-      <!-- TIÊU ĐỀ BÁO CÁO CHUẨN DOANH NGHIỆP -->
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2.5px solid #052061; padding-bottom:8px; margin-bottom:8px;">
         <div style="display:flex; align-items:center; gap:10px;">
           <img src="https://cdn.upanhlaylink.com/i/5IQL0isu.png" alt="FUCHUN" style="width:38px; height:38px; object-fit:contain;" />
           <div>
-            <div style="font-size:10px; font-weight:700; color:#2563eb; text-transform:uppercase; letter-spacing:0.04em;">FUCHUN CORPORATION • HỆ THỐNG QUẢN LÝ AN TOÀN HÓA CHẤT (WMS)</div>
-            <div style="font-size:15px; font-weight:800; color:#052061;">BÁO CÁO DANH MỤC, PHÂN KHU LƯU TRỮ & ĐÁNH GIÁ RỦI RO HÓA CHẤT</div>
+            <div style="font-size:10px; font-weight:700; color:#2563eb; text-transform:uppercase; letter-spacing:0.04em;">
+              ${isEn ? 'FUCHUN CORPORATION • CHEMICAL WAREHOUSE SAFETY MANAGEMENT (WMS)' : 'FUCHUN CORPORATION • HỆ THỐNG QUẢN LÝ AN TOÀN HÓA CHẤT (WMS)'}
+            </div>
+            <div style="font-size:15px; font-weight:800; color:#052061;">
+              ${isEn ? 'CHEMICAL INVENTORY, STORAGE ZONING & RISK ASSESSMENT REPORT' : 'BÁO CÁO DANH MỤC, PHÂN KHU LƯU TRỮ & ĐÁNH GIÁ RỦI RO HÓA CHẤT'}
+            </div>
           </div>
         </div>
         <div style="text-align:right; font-size:8.8px; line-height:1.4; color:#334155;">
-          <div><b>Ngày xuất báo cáo:</b> ${nowStr}</div>
-          <div><b>Tổng số lượng xuất:</b> ${list.length} mã hóa chất | <b>Thang rủi ro:</b> ${modeText}</div>
-          <div><b>Phân bổ kho:</b> Khu A (${zoneCounts.ZONE_A}) • Khu B (${zoneCounts.ZONE_B}) • Khu C (${zoneCounts.ZONE_C}) • Khu D (${zoneCounts.ZONE_D}) • Khu E (${zoneCounts.ZONE_E})</div>
+          <div><b>${isEn ? 'Exported Date:' : 'Ngày xuất báo cáo:'}</b> ${nowStr}</div>
+          <div><b>${isEn ? 'Total Exported:' : 'Tổng số lượng xuất:'}</b> ${list.length} ${isEn ? 'items' : 'mã hóa chất'} (${selectedCols.length} ${isEn ? 'cols' : 'cột'}) | <b>${isEn ? 'Risk Scale:' : 'Thang rủi ro:'}</b> ${modeText}</div>
+          <div><b>${isEn ? 'Zone Breakdown:' : 'Phân bổ kho:'}</b> ${isEn ? 'Zone A' : 'Khu A'} (${zoneCounts.ZONE_A}) • ${isEn ? 'Zone B' : 'Khu B'} (${zoneCounts.ZONE_B}) • ${isEn ? 'Zone C' : 'Khu C'} (${zoneCounts.ZONE_C}) • ${isEn ? 'Zone D' : 'Khu D'} (${zoneCounts.ZONE_D}) • ${isEn ? 'Zone E' : 'Khu E'} (${zoneCounts.ZONE_E})</div>
         </div>
       </div>
 
-      <!-- BẢNG DỮ LIỆU HÌNH ẢNH CHI TIẾT KHỔ A4 NGANG -->
       <table class="pdf-report-table">
         <thead>
-          <tr>
-            <th style="text-align:center;">STT</th>
-            <th>Khách hàng</th>
-            <th>Mã FC</th>
-            <th>Tên hóa chất & Đặc tính</th>
-            <th>Khu lưu trữ</th>
-            <th>Biển báo nguy hại GHS</th>
-            <th style="text-align:center;">Rủi ro</th>
-            <th>Hạn MSDS (3 năm)</th>
-            <th>Thành phần & Số CAS</th>
-            <th>Cảnh báo nguy hiểm gốc (MSDS / GHS)</th>
-            <th>Bảo hộ PPE (ISO 7010)</th>
-            <th>Quy cách / Kho / NCC</th>
-          </tr>
+          <tr>${headersHtml}</tr>
         </thead>
         <tbody>
           ${rowsHtml}
         </tbody>
       </table>
 
-      <!-- CHÂN TRANG KÝ XÁC NHẬN HSE / THỦ KHO -->
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-top:12px; font-size:8.8px; color:#334155; page-break-inside:avoid;">
-        <div>
-          <b>Ghi chú quy chuẩn:</b> Tài liệu trích xuất trực tiếp từ hệ thống FUCHUN CHEMICAL WMS (Chu kỳ cập nhật MSDS 3 năm • Phân loại nguy hại GHS • Trang bị ISO 7010).
-        </div>
-        <div style="display:flex; gap:50px; text-align:center; padding-right:20px;">
-          <div><b>Người lập biểu</b><br><span style="font-size:8px; color:#64748b;">(Ký & ghi rõ họ tên)</span></div>
-          <div><b>Thủ kho hóa chất</b><br><span style="font-size:8px; color:#64748b;">(Ký & ghi rõ họ tên)</span></div>
-          <div><b>Bộ phận An toàn (HSE)</b><br><span style="font-size:8px; color:#64748b;">(Kiểm tra & phê duyệt)</span></div>
-        </div>
-      </div>
+      ${signFooterHtml}
     </div>
   `;
 
-  showToast(`Đang mở hộp thoại xuất PDF khổ A4 ngang (${list.length} hóa chất)...`);
+  showToast(isEn
+    ? `Opening PDF print preview (${list.length} items, ${selectedCols.length} columns)...`
+    : `Đang mở hộp thoại xuất PDF (${list.length} hóa chất, ${selectedCols.length} cột)...`);
   setTimeout(() => {
     window.print();
     setTimeout(() => {
       printArea.style.display = 'none';
       printArea.innerHTML = '';
+      setPrintPageOrientation('landscape');
     }, 400);
   }, 250);
 }
@@ -9848,9 +10317,1130 @@ document.getElementById('searchInput')?.addEventListener('keydown', (e) => {
     }
   }
 });
+// ================= BILINGUAL ENGINE (COMPLETE VIETNAMESE <-> ENGLISH) =================
+let currentLang = localStorage.getItem('dkl_lang') || 'vi';
+
+const VI_TO_EN_DICT = {
+  // 1. Brand & Sidebar
+  "Quản Lý An Toàn Kho Hóa Chất": "Chemical Warehouse Safety Management",
+  "Chức năng chính": "Main Features",
+  "Danh mục hóa chất": "Chemical Inventory",
+  "Sơ đồ mặt bằng kho 2D": "2D Warehouse Floor Plan",
+  "Ma trận tương thích": "Compatibility Matrix",
+  "Kiểm soát hạn MSDS (3 năm)": "MSDS Expiry Control (3 Years)",
+  "Sắp / Đã hết hạn MSDS": "Expiring / Expired MSDS",
+  "Tra cứu biển báo GHS": "GHS Hazard Reference",
+  "Bộ 9 hình thoi GHS (PNG)": "9 GHS Pictograms (PNG)",
+  "Bảng cách ly (3m / 5m)": "Segregation Chart (3m / 5m)",
+  "Thông tin thêm": "Additional Information",
+  "3 Nhóm chính nguy hại": "3 Main Hazard Groups",
+  "5 Nhóm chính rủi ro hóa chất": "5 Main Chemical Risk Groups",
+  "Quy trình xử lý thùng hóa chất": "Drum Disposal SOP",
+  "Chu kỳ MSDS 3 năm • GHS": "3-Year MSDS Cycle • GHS",
+
+  // 2. Topbar & KPI Ribbon
+  "Xóa tất cả": "Clear All",
+  "Xuất PDF": "Export PDF",
+  "Xuất TXT": "Export TXT",
+  "Nhập TXT": "Import TXT",
+  "Thêm hóa chất": "Add Chemical",
+  "Tổng danh mục": "Total Chemicals",
+  "Khu A • Dễ cháy": "Zone A • Flammable",
+  "Khu B • Độc hại/CMR": "Zone B • Toxic/CMR",
+  "Khu B • Độc hại / CMR": "Zone B • Toxic / CMR",
+  "Khu C • Ăn mòn": "Zone C • Corrosive",
+  "Khu D • Thường": "Zone D • General",
+  "Khu E • Thiếu MSDS": "Zone E • Missing MSDS",
+  "Khu E • Chờ MSDS": "Zone E • Pending MSDS",
+  "Rủi ro Cao (H×E)": "High Risk (H×E)",
+  "Gia hạn MSDS 3 năm": "3-Yr MSDS Renewal",
+
+  // 3. Toolbar & Filters
+  "Bộ lọc & Đánh giá:": "Filters & Assessment:",
+  "Cơ bản (H×E)": "Basic (H×E)",
+  "Mở rộng SEP (S×P×E)": "Extended SEP (S×P×E)",
+  "Xóa lọc": "Reset Filters",
+  "Tất cả Khách hàng": "All Customers",
+  "Khách hàng khác": "Other Customers",
+  "Chưa gắn khách hàng": "No Customer Assigned",
+  "Tất cả Khu phân loại": "All Storage Zones",
+  "Khu A: Dễ cháy (Flammable)": "Zone A: Flammable Liquids/Gases",
+  "Khu B: Độc hại / Nguy cơ CMR": "Zone B: Toxic / CMR Hazards",
+  "Khu C: Ăn mòn / Kích ứng mạnh": "Zone C: Corrosive / Strong Irritants",
+  "Khu D: Hóa chất thường / Ít nguy hại": "Zone D: General / Low Hazard",
+  "Khu E: Cách ly chờ bổ sung MSDS": "Zone E: Quarantine Pending MSDS",
+  "Tất cả Hạn MSDS (3 năm)": "All MSDS Expiry (3-Yr)",
+  "Cần gia hạn (Sắp/Đã hết hạn)": "Renewal Needed (Due/Expired)",
+  "Đã quá hạn 3 năm": "Expired (> 3 Years)",
+  "Sắp hết hạn (≤ 90 ngày)": "Expiring Soon (≤ 90 Days)",
+  "Còn hiệu lực (> 90 ngày)": "Valid (> 90 Days)",
+  "Tất cả Mức Rủi ro": "All Risk Levels",
+  "Rủi ro Cao & Rất cao": "High & Critical Risk",
+  "Mức Rất cao": "Critical Risk",
+  "Mức Cao": "High Risk",
+  "Mức Trung bình": "Medium Risk",
+  "Mức Thấp": "Low Risk",
+  "Tất cả Nhóm GHS": "All GHS Classes",
+  "2. Dễ cháy (GHS02)": "2. Flammable (GHS02)",
+  "3. Nguy cơ sức khỏe (GHS08)": "3. Health Hazard (GHS08)",
+  "1. Có hại / Kích ứng (GHS07)": "1. Harmful / Irritant (GHS07)",
+  "4. Độc hại Toxic (GHS06)": "4. Acute Toxicity (GHS06)",
+  "5. Nguy cơ môi trường (GHS09)": "5. Environmental Hazard (GHS09)",
+  "7. Ăn mòn (GHS05)": "7. Corrosive (GHS05)",
+  "Tất cả Vị trí kho": "All Warehouse Locations",
+
+  // 4. Data Table Headers & Cells
+  "STT": "No.",
+  "Khách hàng": "Customer",
+  "Mã FC": "FC Code",
+  "Tên hóa chất & Quy cách": "Chemical Name & Spec",
+  "Khu lưu trữ đề xuất": "Recommended Zone",
+  "Hình thoi & Nhãn GHS": "GHS Pictograms & Labels",
+  "Đánh giá Rủi ro (H×E)": "Risk Assessment (H×E)",
+  "Đánh giá SEP (S×P×E)": "SEP Assessment (S×P×E)",
+  "Hạn MSDS (3 năm)": "MSDS Expiry (3-Yr)",
+  "Thành phần chính & Số CAS": "Main Components & CAS No.",
+  "Quy cách / Vị trí / NCC": "Pack / Location / Supplier",
+  "Thao tác": "Actions",
+  "Chi tiết": "Details",
+  "Không nhãn GHS": "No GHS Label",
+  "Thiếu MSDS": "Missing MSDS",
+  "MỚI": "NEW",
+  "Rất cao": "Critical",
+  "Cao": "High",
+  "Trung bình": "Medium",
+  "Thấp": "Low",
+  "1. Có hại": "1. Harmful",
+  "2. Dễ cháy": "2. Flammable",
+  "3. Nguy cơ sức khỏe": "3. Health Hazard",
+  "4. Độc hại (Toxic)": "4. Acute Toxicity",
+  "5. Nguy cơ môi trường": "5. Environmental Hazard",
+  "6. Oxy hóa (Oxidizing)": "6. Oxidizing",
+  "7. Ăn mòn": "7. Corrosive",
+  "8. Chất nổ (Explosive)": "8. Explosive",
+  "9. Khí nén (Gas)": "9. Compressed Gas",
+  "Không tìm thấy hóa chất phù hợp": "No matching chemicals found",
+  "Vui lòng thử từ khóa khác hoặc nhấn \"Xóa lọc\".": "Try another keyword or click \"Reset Filters\".",
+
+  // 5. 2D Warehouse Map (SVG & Inspector & Charts)
+  "Sơ đồ Mặt bằng Phân khu Kho Hóa chất FUCHUN (2D Interactive Map)": "FUCHUN Chemical Warehouse 2D Interactive Floor Plan",
+  "Nhấp vào từng phân khu trên bản vẽ hoặc gõ mã FC vào ô định vị bên phải để thả ghim vị trí kệ hàng và thiết bị ứng cứu sự cố.": "Click any zone on the map or type an FC code on the right to pin rack location & emergency equipment.",
+  "LỐI ĐI XE NÂNG & HÀNH LANG PCCC (3.5M)": "FORKLIFT AISLE & FIRE SAFETY CORRIDOR (3.5M)",
+  "⬅ CỬA XUẤT NHẬP CHÍNH": "⬅ MAIN LOADING GATE",
+  "LỐI THOÁT HIỂM ➡": "EMERGENCY EXIT ➡",
+  "KHU A • DỄ CHÁY (CHỐNG CHÁY NỔ)": "ZONE A • FLAMMABLE (EXPLOSION-PROOF)",
+  "KỆ A1 • DUNG MÔI": "RACK A1 • SOLVENTS",
+  "KỆ A2 • KEO & SƠN": "RACK A2 • GLUES & PAINTS",
+  "Keo dung môi dễ cháy": "Flammable solvent adhesives",
+  "KỆ A3 • BỒN CHỐNG TRÀN 110% & TIẾP ĐỊA TĨNH ĐIỆN": "RACK A3 • 110% SPILL CONTAINMENT & ESD GROUNDING",
+  "Phuy chiết rót có dây kẹp tiếp địa GND": "Dispensing drums with GND grounding clamps",
+  "💨 Quạt hút Ex  •  🧯 CO2 + ABC  •  ⚡ Tiếp địa GND": "💨 Ex Exhaust Fan  •  🧯 CO2 + ABC  •  ⚡ ESD GND",
+  "KHU B • ĐỘC HẠI / CMR": "ZONE B • TOXIC / CMR HAZARDS",
+  "TỦ KHÓA B1 • ISOCYANATE / CMR": "LOCKED CABINET B1 • ISOCYANATE / CMR",
+  "PS44, CH47, CH52, CH53 (Kín ẩm)": "PS44, CH47, CH52, CH53 (Moisture-sealed)",
+  "KỆ B2 • PHỤ GIA & DUNG MÔI ĐỘC": "RACK B2 • TOXIC ADDITIVES & SOLVENTS",
+  "Hút khí cục bộ • Khóa 2 lớp": "Local exhaust • Double-locked",
+  "🔒 Tủ khóa 2 lớp  •  😷 Chụp hút khí OV": "🔒 Double Lock  •  😷 OV Exhaust Hood",
+  "KHU C • ĂN MÒN": "ZONE C • CORROSIVE",
+  "KỆ NHỰA HDPE C1": "HDPE PLASTIC RACK C1",
+  "Khay Axit tách riêng Bazơ": "Acids & Bases segregated trays",
+  "BỒN CHỐNG TRÀN C2": "SPILL CONTAINMENT BUND C2",
+  "Vật liệu Composite kháng hóa chất": "Chemical-resistant composite material",
+  "🚿 Trạm rửa mắt EWS-01": "🚿 Eyewash Station EWS-01",
+  "KHU D • HÓA CHẤT THÔNG THƯỜNG / BỘT MÀU": "ZONE D • GENERAL CHEMICALS / PIGMENTS",
+  "PALLET D1 • POLYOL & BỘT MÀU": "PALLET D1 • POLYOL & PIGMENTS",
+  "PALLET D2 • KEO NÓNG CHẢY": "PALLET D2 • HOT-MELT ADHESIVES",
+  "GL35, GL12 (Găng chịu nhiệt)": "GL35, GL12 (Heat-resistant gloves)",
+  "KHU VỰC SOẠN HÀNG, CÂN ĐỊNH LƯỢNG & CẤP PHÁT XƯỞNG": "STAGING, WEIGHING & PRODUCTION DISPATCH AREA",
+  "Phân luồng theo đơn hàng: Decathlon • Jalas • Richter • Lurchi • PAX": "Order allocation: Decathlon • Jalas • Richter • Lurchi • PAX",
+  "🌡️ Nhiệt độ < 30°C  •  ☀️ Tránh nắng trực tiếp  •  📦 Pallet chuẩn": "🌡️ Temp < 30°C  •  ☀️ No Direct Sunlight  •  📦 Standard Pallets",
+  "KHU E • CÁCH LY CHỜ MSDS": "ZONE E • QUARANTINE PENDING MSDS",
+  "LỒNG CÁCH LY E1 (KHÓA NIÊM PHONG)": "QUARANTINE CAGE E1 (SEALED LOCK)",
+  "Chờ NCC bổ sung MSDS trước khi nhập kho": "Awaiting supplier MSDS before warehouse release",
+  "⚠️ Cấm cấp phát đại trà ra xưởng sản xuất": "⚠️ Mass production issue strictly prohibited",
+  "🧰 Bộ ứng cứu tràn đổ (Spill Kit) đặt tại cửa": "🧰 Spill Kit stationed at entrance",
+  "Cảm biến IoT Online": "IoT Sensors Online",
+  "Rửa mắt EWS-01": "Eyewash EWS-01",
+  "Bình CO2 / ABC": "CO2 / ABC Extinguishers",
+  "Tiếp địa GND": "ESD Grounding (GND)",
+  "Tiêu chuẩn an toàn:": "Safety Standard:",
+  "Bấm thẻ để xem MSDS": "Click card to view MSDS",
+  "Ghim vị trí": "Pin Location",
+  "Đã ghim": "Pinned",
+  "📍 ĐANG GHIM": "📍 PINNED",
+  "Hiện chưa có hóa chất nào trong khu vực này.": "No chemicals currently stored in this zone.",
+  "Khu A: Kho hóa chất dễ cháy (Flammable)": "Zone A: Flammable Chemical Warehouse",
+  "Khu B: Kho hóa chất độc hại & Nguy cơ sức khỏe (CMR)": "Zone B: Toxic & CMR Health Hazard Warehouse",
+  "Khu C: Kho hóa chất ăn mòn / Kích ứng mạnh": "Zone C: Corrosive / Strong Irritant Warehouse",
+  "Khu D: Hóa chất thông thường / Ít nguy hại": "Zone D: General / Low-Hazard Chemicals",
+  "Khu E: Cách ly chờ bổ sung MSDS": "Zone E: Quarantine Pending MSDS",
+  "Trang bị hệ thống phòng nổ, thông gió cưỡng bức, tiếp địa chống tĩnh điện, khay chống tràn. Cách xa nguồn nhiệt và chất oxy hóa.": "Equipped with explosion-proof systems, forced ventilation, ESD grounding, and spill bunds. Keep away from heat and oxidizers.",
+  "Tủ/khu vực có khóa niêm phong nghiêm ngặt, thông gió hút cục bộ, nhân viên xuất nhập phải đeo mặt nạ lọc hơi hữu cơ và PPE đầy đủ.": "Strictly locked cabinet/zone with local exhaust ventilation; operators must wear organic vapor respirators and full PPE.",
+  "Lưu trữ trên kệ chống ăn mòn (nhựa HDPE/composite), bố trí bồn rửa mắt khẩn cấp ngay tại cửa khu vực.": "Stored on corrosion-resistant HDPE/composite racks with an emergency eyewash station right at the entrance.",
+  "Bảo quản nơi khô ráo, thoáng mát, trên pallet tiêu chuẩn, tránh ánh nắng trực tiếp.": "Store in a cool, dry, well-ventilated area on standard pallets away from direct sunlight.",
+  "Hóa chất chưa có phiếu MSDS từ nhà cung cấp. Bắt buộc lưu trữ tách biệt tại lồng E1, dán nhãn cảnh báo tạm thời và không cấp phát đại trà.": "Missing supplier MSDS. Must be isolated in Cage E1 with temporary warning labels; mass issue to production is prohibited.",
+  "Tỷ trọng phân bổ theo khu vực": "Storage Distribution by Zone",
+  "Chuẩn HSE": "HSE Standard",
+  "Quy định chung tại khu vực": "General Zone Regulations",
+  "Rủi ro đặc thù cần lưu ý": "Specific Hazards to Watch",
+  "Biện pháp kiểm soát & Phòng ngừa": "Control & Prevention Measures",
+  "Trang bị bảo hộ (PPE) bắt buộc": "Mandatory PPE Requirements",
+  "Xử lý khẩn cấp khi có sự cố": "Emergency Incident Response",
+  "Đạt chuẩn": "Compliant",
+  "CÒN HẠN": "VALID",
+  "SẮP HẾT": "DUE SOON",
+  "QUÁ HẠN": "EXPIRED",
+  "THIẾU MSDS": "MISSING",
+  "Hiệu lực > 90 ngày": "Valid > 90 days",
+  "Gia hạn ≤ 90 ngày": "Renew ≤ 90 days",
+  "Vượt chu kỳ 3 năm": "Over 3-yr cycle",
+  "Cách ly tại Khu E": "Quarantined in Zone E",
+  "Quy cách:": "Packaging:",
+  "Luồng cấp phát": "Dispatch Flow",
+  "Kho tường chống cháy độc lập, thiết bị điện chuẩn phòng nổ (Ex), duy trì nhiệt độ < 30°C và độ ẩm < 75%.": "Independent fire-rated room, Ex-certified electrical equipment, maintaining temp < 30°C and humidity < 75%.",
+  "Hơi dung môi (MEK, Acetone, Ethyl Acetate, Cyclohexanone) nặng hơn không khí, dễ tích tụ sát sàn gây cháy nổ khi gặp tia lửa điện hoặc tĩnh điện.": "Solvent vapors (MEK, Acetone, Ethyl Acetate, Cyclohexanone) are heavier than air and accumulate near floors, igniting from sparks or static.",
+  "Bắt buộc nối dây tiếp địa chống tĩnh điện khi chiết rót từ phuy; đặt 100% trên khay chống tràn ≥ 110%; cấm tuyệt đối lửa trần, điện thoại không chống nổ và chất oxy hóa.": "Mandatory ESD grounding when dispensing from drums; 100% on ≥110% spill bunds; strictly ban open flames, non-Ex phones, and oxidizers.",
+  "Mặt nạ phòng độc phin lọc hơi hữu cơ (OV), kính bảo hộ kín chống bắn tóe, găng tay Nitrile/Butyl chống dung môi, giày chống tĩnh điện.": "Organic vapor (OV) respirator, chemical splash goggles, Nitrile/Butyl solvent-resistant gloves, and anti-static safety shoes.",
+  "Cháy nhỏ: Dùng bình bột ABC hoặc khí CO₂ (cấm xịt tia nước mạnh). Tràn đổ: Cô lập nguồn điện, thấm hút bằng vật liệu trơ (cát khô/Spill Kit) và bật quạt hút tối đa.": "Small fire: Use ABC dry powder or CO₂ extinguishers (no high-pressure water jets). Spill: Cut power, absorb with dry sand/Spill Kit, max exhaust.",
+  "Tủ/khu vực có khóa niêm phong kiểm soát ra vào nghiêm ngặt; trang bị hệ thống hút khí cục bộ hoạt động liên tục.": "Access-controlled locked cabinet/zone equipped with continuous local exhaust ventilation.",
+  "Độc tính cấp tính/mãn tính (CMR - nghi ngờ gây ung thư, hen suyễn nghề nghiệp từ Isocyanate & Methylene Clorua); sinh khí CO₂ gây phồng nổ thùng nếu gặp ẩm.": "Acute/chronic toxicity (CMR - suspected carcinogen, occupational asthma from Isocyanates & Methylene Chloride); reacts with moisture to release CO₂ gas.",
+  "Đậy kín nắp ngay sau khi lấy mẫu, cách ly tuyệt đối khỏi nước, hơi ẩm, cồn và Polyol (PS43, PC18, PC20). Giới hạn thời gian làm việc liên tục.": "Seal tightly immediately after sampling; strictly isolate from water, moisture, alcohols, and Polyols (PS43, PC18, PC20). Limit continuous exposure.",
+  "Mặt nạ phòng độc hữu cơ chuyên dụng, kính bảo hộ kín (goggles), găng tay chống hóa chất dày, tạp dề/quần áo bảo hộ chống thấm.": "Dedicated organic vapor respirator, sealed goggles, heavy-duty chemical gloves, and impermeable chemical apron/suit.",
+  "Hít phải hơi độc: Đưa nạn nhân ra nơi thoáng khí ngay lập tức, giữ ấm và chuyển cấp cứu kèm MSDS. Tràn đổ Isocyanate: Rắc cát khô/chất thấm trơ, cấm dùng nước rửa.": "Inhalation: Move to fresh air immediately, keep warm, and seek medical care with MSDS. Isocyanate spill: Cover with dry sand/inert absorbent; never wash with water.",
+  "Lưu trữ trên kệ nhựa HDPE hoặc vật liệu composite chống ăn mòn; bố trí vòi rửa mắt & tắm khẩn cấp ngay cửa khu vực.": "Store on corrosion-resistant HDPE or composite racks; emergency eyewash & safety shower located right at the zone entrance.",
+  "Gây bỏng hóa chất sâu trên da, tổn thương giác mạc mắt không hồi phục và ăn mòn thủng thùng kim loại lân cận.": "Causes severe skin chemical burns, irreversible eye damage, and corrodes adjacent metal containers.",
+  "Phân tách riêng Axit và Bazơ trên 2 bồn chống tràn độc lập; không xếp chồng cao quá 2 tầng; kiểm tra định kỳ nắp van và độ nguyên vẹn của can nhựa.": "Segregate Acids and Bases on 2 independent spill bunds; max 2-tier stacking; regularly inspect caps, valves, and plastic drum integrity.",
+  "Kính bảo hộ kín (goggles) hoặc tấm che mặt (face shield), găng tay Neoprene/Nitrile cổ dài, tạp dề kháng hóa chất và ủng cao su.": "Sealed chemical goggles or face shield, long-cuff Neoprene/Nitrile gloves, chemical-resistant apron, and rubber safety boots.",
+  "Dính mắt/da: Xối rửa liên tục dưới vòi nước sạch hoặc bồn rửa mắt khẩn cấp tối thiểu 15–20 phút, tháo bỏ quần áo nhiễm bẩn và đi cấp cứu.": "Eye/skin contact: Flush continuously with clean water or emergency eyewash for at least 15–20 mins, remove contaminated clothing, and seek medical aid.",
+  "Bảo quản trên pallet tiêu chuẩn tại khu vực khô ráo, thông thoáng, tránh ánh nắng trực tiếp và cách tường tối thiểu 0.5m.": "Store on standard pallets in a dry, ventilated area out of direct sunlight, keeping at least 0.5m clearance from walls.",
+  "Nguy cơ kích ứng nhẹ da/mắt khi tiếp xúc kéo dài, trơn trượt nếu rò rỉ dạng sệt/lỏng, hoặc bỏng nhiệt khi gia nhiệt keo nóng chảy (GL35, GL12).": "Mild skin/eye irritation on prolonged contact, slip hazard if liquid/paste leaks, or thermal burns when heating hot-melt glues (GL35, GL12).",
+  "Sắp xếp gọn gàng theo từng nhóm mã khách hàng (Decathlon, Jalas, Richter, Lurchi, Pax), kiểm tra hạn sử dụng và đậy kín bao bì chống hút ẩm.": "Organize neatly by customer groups (Decathlon, Jalas, Richter, Lurchi, Pax), check shelf life, and seal packaging against moisture.",
+  "Găng tay bảo hộ tiêu chuẩn (dùng găng chịu nhiệt khi thao tác keo nóng chảy), kính bảo hộ và khẩu trang chống bụi/hơi nhẹ.": "Standard protective gloves (heat-resistant gloves for hot-melt glues), safety glasses, and dust/light-vapor mask.",
+  "Đổ vãi: Thu gom cơ học bằng xẻng nhựa/giẻ lau vào thùng rác công nghiệp; rửa sạch vùng da tiếp xúc bằng xà phòng và nhiều nước sạch.": "Spill: Collect mechanically with plastic scoop/rags into industrial waste bin; wash skin thoroughly with soap and plenty of water.",
+  "Lồng cách ly E1 có khóa niêm phong riêng biệt; gắn biển cảnh báo đỏ \"CHỜ BỔ SUNG MSDS — CẤM CẤP PHÁT ĐẠI TRÀ\".": "Dedicated locked quarantine cage E1 with red warning sign: \"PENDING MSDS — DO NOT ISSUE TO PRODUCTION\".",
+  "Chưa xác định được điểm chớp cháy, ngưỡng độc tính và tính tương thích hóa học do thiếu phiếu an toàn MSDS từ nhà cung cấp.": "Flash point, toxicity thresholds, and chemical compatibility remain unverified due to missing supplier MSDS.",
+  "Tách biệt hoàn toàn khỏi Khu A (Dễ cháy) và Khu B (Độc hại); đặt trên khay chống tràn độc lập; bộ phận thu mua/HSE đôn đốc NCC gửi MSDS trong 48h.": "Strictly separate from Zone A (Flammable) and Zone B (Toxic); place on independent spill tray; Purchasing/HSE follow up with supplier within 48h.",
+  "Áp dụng PPE phòng ngừa mức cao: Găng tay chống hóa chất, kính bảo hộ kín và mặt nạ lọc hơi hữu cơ khi kiểm đếm.": "Apply high-level precautionary PPE: chemical-resistant gloves, sealed goggles, and organic vapor respirator during inspection.",
+  "Nếu phát hiện rò rỉ hoặc mùi lạ: Phong tỏa bán kính 5m, mặc đầy đủ PPE cấp cao nhất để cô lập thùng chứa vào phuy cứu hộ (Overpack Drum).": "If leakage or unusual odor occurs: Cordon off 5m radius, wear full high-level PPE, and isolate container into an Overpack Drum.",
+
+  // 6. Compatibility Matrix & Pairwise Checker
+  "Ma trận Tương thích Lưu trữ Hóa chất (Biểu đồ Đèn Giao Thông)": "Chemical Storage Compatibility Matrix (Traffic Light Chart)",
+  "Rê chuột để dò chữ thập • Bấm vào nhãn màu để lọc nhanh hoặc nhấp vào ô giao nhau để xem chi tiết.": "Hover to crosshair-scan • Click color pills to filter or click any cell for reaction details.",
+  "Xếp chung": "Compatible",
+  "Cách ly / Khay riêng": "Segregate / Separate Tray",
+  "Cấm xếp chung": "Incompatible (Do Not Mix)",
+  "Bảng quy chuẩn 3m / 5m": "3m / 5m Standard Chart",
+  "BẢNG ĐỐI CHIẾU KHO": "WAREHOUSE MATRIX",
+  "Nhóm A ↘": "Group A ↘",
+  "Nhóm B ➡": "Group B ➡",
+  "Dễ cháy": "Flammable",
+  "Độc hại / CMR": "Toxic / CMR",
+  "Ăn mòn": "Corrosive",
+  "Thường / Polyol": "General / Polyol",
+  "Thiếu MSDS": "Missing MSDS",
+  "Cùng khay chống tràn": "Same spill tray",
+  "Cách ly ≥ 2m": "Segregate ≥ 2m",
+  "Đậy kín • Tránh ẩm": "Sealed • Dry",
+  "Tách khu (≥ 3m)": "Separate Zone (≥ 3m)",
+  "Tách khu": "Separate Zone",
+  "Khác kho PCCC": "Different fire zone",
+  "Niêm phong E1": "Sealed in E1",
+  "Tủ khô ráo • Kín nắp": "Dry cabinet • Tightly sealed",
+  "Khay riêng": "Separate Tray",
+  "Tách nhóm -OH / Amin": "Separate -OH / Amines",
+  "Phản ứng sinh khí CO₂": "Generates CO₂ gas",
+  "Tủ khóa • Hút khí": "Locked cabinet • Exhaust",
+  "Chống lây nhiễm chéo": "Prevent cross-contamination",
+  "Tách Axit/Kiềm": "Separate Acid/Base",
+  "2 khay HDPE riêng": "2 separate HDPE trays",
+  "Pallet tiêu chuẩn": "Standard pallets",
+  "Cách ly tạm thời": "Temporary Quarantine",
+  "Khay riêng lồng E1": "Separate trays in E1",
+  "AN TOÀN XẾP CHUNG": "SAFE TO STORE TOGETHER",
+  "CẦN CÁCH LY / KHAY RIÊNG": "SEGREGATION / SEPARATE TRAY REQUIRED",
+  "TUYỆT ĐỐI CẤM XẾP CHUNG": "STRICTLY INCOMPATIBLE — DO NOT MIX",
+  "Nạp cặp mã xuống bộ đối chiếu": "Load Pair to Checker",
+  "Bỏ chọn": "Deselect",
+  "Hướng dẫn tra cứu nhanh 3D:": "3D Quick Lookup Guide:",
+  "Rê chuột lên từng khối gạch 3D để dò chữ thập tự động, hoặc nhấp vào ô bất kỳ để xem cảnh báo phản ứng và nạp cặp mã xuống bộ đối chiếu bên dưới.": "Hover over any 3D tile to crosshair-scan, or click any cell to inspect chemical reaction warnings and load the pair below.",
+  "Đã bỏ chọn ô đối chiếu:": "Selection cleared:",
+  "Nhấp vào bất kỳ ô màu nào phía trên để xem giải thích phản ứng hóa học, hoặc nhấp lại vào ô đang chọn để bỏ chọn.": "Click any colored cell above to view reaction explanations, or click the active cell again to deselect.",
+  "Đối chiếu trực tiếp 2 mã hóa chất trong kho DKL": "Direct Pairwise Compatibility Checker",
+  "Cùng Khu A": "Same Zone A",
+  "Isocyanate + Polyol": "Isocyanate + Polyol",
+  "Cháy + Ăn mòn": "Flammable + Corrosive",
+  "1. Hóa chất thứ nhất": "1. First Chemical",
+  "2. Hóa chất thứ hai": "2. Second Chemical",
+  "Hóa chất 1": "Chemical 1",
+  "Hóa chất 2": "Chemical 2",
+  "Xem MSDS": "View MSDS",
+  "Vị trí 2D": "2D Location",
+  "Cảnh báo phản ứng chéo đặc biệt": "Special Cross-Reaction Alerts",
+  "Nhấp vào từng thẻ để nạp nhanh cặp mẫu sang bộ kiểm tra.": "Click any card to load the sample pair into the checker.",
+  "1. Nhóm Isocyanate (PS44, CH47, CH52, CH53)": "1. Isocyanate Group (PS44, CH47, CH52, CH53)",
+  "Phản ứng mãnh liệt với nước, hơi ẩm, cồn, polyol và amin tạo khí CO₂ gây phồng nổ thùng kín. Tuyệt đối đậy kín nắp và cách ly khỏi hóa chất gốc nước/polyol.": "Reacts violently with water, moisture, alcohols, polyols, and amines, releasing CO₂ gas that can rupture sealed drums. Keep tightly sealed and isolated from water/polyol products.",
+  "2. Dung môi Clo hóa (DM06 - Methylene Clorua)": "2. Chlorinated Solvents (DM06 - Methylene Chloride)",
+  "Không lưu trữ chung với kiềm mạnh hoặc kim loại nhẹ hoạt động (nhôm, kẽm) vì có thể sinh khí độc Phosgene khi gặp nhiệt.": "Do not store with strong alkalis or reactive light metals (aluminum, zinc) as toxic Phosgene gas may form when heated.",
+  "3. Khu C (Ăn mòn - PS08) & Dung môi dễ cháy": "3. Zone C (Corrosive - PS08) & Flammable Solvents",
+  "Axit và Bazơ bắt buộc đặt trên 2 khay nhựa HDPE độc lập; cách ly hoàn toàn khỏi Khu A (Dễ cháy) để tránh ăn mòn thủng thùng chứa.": "Acids and Bases must be placed on 2 independent HDPE trays; strictly isolate from Zone A (Flammables) to prevent container corrosion.",
+  "4. Dung môi dễ cháy & Keo phun (DM01, GL40) — Khu A": "4. Flammable Solvents & Spray Glues (DM01, GL40) — Zone A",
+  "Cùng thuộc nhóm dễ cháy Khu A, có thể xếp chung trên khay chống tràn nhưng phải nối dây tiếp địa chống tĩnh điện và cách xa nguồn nhiệt.": "Both belong to Zone A Flammables; can share a spill containment tray with mandatory ESD grounding and distance from heat sources.",
+  "5. Đã hoàn thiện MSDS (PC58, PC51) — Khu D": "5. Completed MSDS (PC58, PC51) — Zone D",
+  "Hai mã bột màu Tam Thái đã được cập nhật đầy đủ phiếu MSDS (02/01/2026) và chuyển sang Khu D lưu trữ chuẩn trên pallet tiêu chuẩn.": "Both Tam Thai pigment codes have updated MSDS sheets (2026-01-02) and are stored on standard pallets in Zone D.",
+  "Vui lòng chọn 2 mã hóa chất khác nhau để thực hiện đối chiếu tương thích.": "Please select 2 different chemical codes to perform a compatibility check.",
+  "Kho hiện đang trống. Vui lòng thêm ít nhất 2 hóa chất để sử dụng tính năng đối chiếu trực tiếp.": "Inventory is empty. Please add at least 2 chemicals to use the pairwise checker.",
+  "CẢNH BÁO: KHÔNG ĐƯỢC XẾP CHUNG (THIẾU MSDS)": "WARNING: DO NOT STORE TOGETHER (MISSING MSDS)",
+  "Một trong hai hóa chất đang thiếu phiếu an toàn MSDS (Khu E). Cần niêm phong cách ly riêng tại lồng E1 cho đến khi xác minh đầy đủ hồ sơ thành phần.": "One of the chemicals is missing an MSDS (Zone E). Seal and isolate in Cage E1 until full composition data is verified.",
+  "NGUY CƠ PHẢN ỨNG ĐÓNG RẮN / SINH NHIỆT (ISOCYANATE + POLYOL)": "EXOTHERMIC CURING / GAS GENERATION RISK (ISOCYANATE + POLYOL)",
+  "XUNG ĐỘT PHÂN KHU — TUYỆT ĐỐI KHÔNG XẾP SÁT NHAU": "ZONE CONFLICT — STRICTLY DO NOT STORE ADJACENT",
+
+  // 7. Drawer (3-Column MSDS Dossier) & Modals
+  "Chỉnh sửa": "Edit",
+  "In tem GHS": "Print GHS Label",
+  "Chọn định dạng khổ giấy in tem": "Select Label Paper Format",
+  "1. Khổ A5 ngang (2 tem trên/dưới • A4 dọc)": "1. A5 Landscape (2 labels top/bottom • A4 Portrait)",
+  "2. Khổ tiêu chuẩn (12 tem / tờ A4)": "2. Standard Size (12 labels / A4 sheet)",
+  "Định vị trên Sơ đồ 2D": "Locate on 2D Map",
+  "Không yêu cầu hình thoi GHS": "No GHS pictogram required",
+  "Quy cách & Dạng tồn tại": "Packaging & Physical State",
+  "Hiệu lực MSDS (Chu kỳ 3 năm)": "MSDS Validity (3-Yr Cycle)",
+  "Vị trí kho lưu trữ": "Warehouse Storage Location",
+  "Nhà cung cấp (Supplier)": "Supplier",
+  "Sử dụng (Using)": "Application (Using)",
+  "Tần suất sử dụng (Frequency)": "Usage Frequency",
+  "Bộ phận tiếp nhận (Who concerned)": "Concerned Departments",
+  "Khách hàng áp dụng sản xuất": "Applicable Production Customers",
+  "Tính không tương thích (Incompatible Materials)": "Incompatible Materials",
+  "Cảnh báo nguy hiểm gốc (MSDS / GHS)": "Original Hazard Statements (MSDS / GHS)",
+  "Chưa có mô tả chi tiết": "No detailed description available",
+  "Bấm CAS để chép": "Click CAS to copy",
+  "Thành phần": "Component",
+  "Nồng độ": "Conc.",
+  "Số CAS": "CAS No.",
+  "Độc MT": "Env. Tox",
+  "Đã chép": "Copied",
+  "Trạng thái (State)": "Physical State",
+  "Quy cách đóng gói (Specification)": "Packaging Specification",
+  "Ngày cập nhật MSDS (3 năm)": "MSDS Revision Date (3-Yr)",
+  "Trạng thái hồ sơ MSDS": "MSDS Record Status",
+  "Vị trí kho lưu trữ": "Storage Location",
+  "Tần suất sử dụng (Frequency of using)": "Frequency of Use",
+  "Bộ phận tiếp nhận (Who concerned)": "Concerned Departments",
+  "Thêm thành phần": "Add Component",
+  "Khách hàng sử dụng hóa chất:": "Customers Using Chemical:",
+  "Tên thành phần": "Component Name",
+  "Nồng độ %": "Conc. %",
+  "Quyết định Khu A / B / C / D": "Determines Zone A / B / C / D",
+  "Phân loại CMR, Sức Khỏe & Môi Trường": "CMR, Health & Environment Class",
+  "Tự động tổng hợp": "Auto-aggregated",
+  "Tính không tương thích (MSDS Mục 10)": "Incompatibility (MSDS Sec. 10)",
+  "Cảnh báo nguy hiểm chi tiết (Hazard Statements - MSDS Mục 2)": "Detailed Hazard Statements (MSDS Sec. 2)",
+  "Tự động tính giảm trừ Rủi ro": "Auto Risk Reduction",
+  "Ghi chú quy cách PPE bổ sung từ MSDS": "Additional PPE Notes from MSDS",
+  "Dữ liệu được lưu tự động vào bộ nhớ trình duyệt và đồng bộ ngay với Sơ đồ 2D & Ma trận tương thích.": "Data is auto-saved to browser storage and synced immediately with the 2D Map & Compatibility Matrix.",
+  "Thêm hóa chất mới vào kho": "Add New Chemical to Warehouse",
+  "Tự động phân khu lưu trữ (A–E), tính chu kỳ hạn MSDS 3 năm và gắn biểu tượng chuẩn GHS / ISO 7010": "Auto-assigns storage zone (A–E), 3-year MSDS cycle, and GHS / ISO 7010 pictograms",
+  "Hủy bỏ": "Cancel",
+  "Lưu thông tin hóa chất": "Save Chemical",
+  "Đã hiểu": "Understood",
+  "Đã nắm rõ quy trình": "Got It",
+
+  // 8. Add/Edit Form Modal (Headers, Inputs, Dropdowns, GHS Cards, PPE Cards, CAS Radios)
+  "1. Định danh Hóa chất & Hồ sơ MSDS": "1. Chemical Identification & MSDS Profile",
+  "* Bắt buộc nhập": "* Required fields",
+  "Mã FC *": "FC Code *",
+  "Tên hóa chất (Tiếng Trung / Tiếng Anh / Tiếng Việt) *": "Chemical Name (Chinese / English / Vietnamese) *",
+  "Liquid / Dạng lỏng": "Liquid",
+  "Solid / Dạng rắn": "Solid",
+  "Paste / Dạng sệt": "Paste / Semi-solid",
+  "Chất lỏng (Liquid)": "Liquid",
+  "Chất rắn (Solid)": "Solid",
+  "Dạng sệt / Bột màu (Paste)": "Paste / Pigment",
+  "Đầy đủ MSDS": "Complete MSDS",
+  "MỚI (Đã có MSDS)": "NEW (MSDS Available)",
+  "Thiếu MSDS (Cách ly Khu E)": "Missing MSDS (Quarantine Zone E)",
+  "Warehouse / Kho Chung": "General Warehouse",
+  "Chemical Warehouse / Kho Hóa Chất": "Chemical Warehouse",
+  "Chemical Cold Storage / Kho Lạnh": "Chemical Cold Storage",
+  "Bottom Warehouse / Kho Đáy": "Bottom Material Warehouse",
+  "Bottom Warehouse 2 / Kho Đáy 2": "Bottom Material Warehouse 2",
+  "Bottom Material Warehouse (Kho vật liệu đáy)": "Bottom Material Warehouse",
+  "Chemical Material Warehouse (Kho hóa chất)": "Chemical Material Warehouse",
+  "Warehouse (Kho chung)": "General Warehouse",
+  "mixing (Pha trộn)": "mixing",
+  "cleaning (Tẩy rửa / Vệ sinh)": "cleaning",
+  "sticking (Dán / Kết dính)": "sticking",
+  "treatment (Xử lý bề mặt)": "treatment",
+  "machine oil (Dầu máy / Bôi trơn)": "machine oil",
+  "daily (Hằng ngày)": "daily",
+  "hardly (Ít khi / Hiếm khi)": "hardly",
+  "2. Khách hàng & Thành phần Hóa học (CAS)": "2. Customers & Chemical Components (CAS)",
+  "3. Nhãn Nguy Hại GHS & Tính Tương Thích": "3. GHS Hazard Labels & Compatibility",
+  "1. Có hại / Kích ứng": "1. Harmful / Irritant",
+  "5. Môi trường": "5. Environment",
+  "6. Chất oxy hóa": "6. Oxidizing",
+  "8. Chất nổ": "8. Explosive",
+  "9. Khí nén áp suất": "9. Compressed Gas",
+  "Không có Nguy Hại": "No Hazard",
+  "Có chất gây Ung thư, Đột biến, Hại sinh sản (CMR)": "Carcinogenic, Mutagenic, Reprotoxic (CMR)",
+  "Có Nguy hại đến Sức Khỏe": "Health Hazard",
+  "Có Nguy hại đến Môi Trường": "Environmental Hazard",
+  "Có Nguy hại đến Sức Khỏe & Môi Trường": "Health & Environmental Hazard",
+  "CMR & Sức Khỏe & Môi Trường": "CMR, Health & Environmental Hazard",
+  "Gây ung thư, đột biến, sinh sản (CMR)": "Carcinogenic, Mutagenic, Reprotoxic (CMR)",
+  "Nguy hại Sức Khỏe": "Health Hazard",
+  "Nguy hại Môi Trường": "Environmental Hazard",
+  "Sức Khỏe & Môi Trường": "Health & Environmental Hazard",
+  "CMR & Sức Khỏe & Môi Trường": "CMR, Health & Environmental Hazard",
+  "4. Trang Bị Bảo Hộ Bắt Buộc — PPE (ISO 7010)": "4. Mandatory PPE Requirements — ISO 7010",
+  "Găng tay hóa chất": "Chemical Gloves",
+  "Găng tay chống hóa chất": "Chemical-Resistant Gloves",
+  "Kính bảo hộ kín": "Sealed Safety Goggles",
+  "Mặt nạ / Khẩu trang": "Respirator / Mask",
+  "Mặt nạ phòng độc / Khẩu trang": "Respirator / Protective Mask",
+  "Quần áo / Tạp dề": "Chemical Suit / Apron",
+  "Quần áo / Tạp dề chống hóa chất": "Chemical-Resistant Suit / Apron",
+  "Ủng / Giày bảo hộ": "Safety Boots / Shoes",
+  "Tấm che mặt": "Face Shield",
+  "Tấm che mặt toàn phần": "Full Face Shield",
+  "Khẩu trang chống bụi": "Dust Mask",
+  "Giày chống tĩnh điện": "Anti-Static Shoes",
+  "Găng tay chịu nhiệt": "Heat-Resistant Gloves",
+  "Chưa chọn PPE (Không giảm trừ)": "No PPE selected (No reduction)",
+
+ // 8b. Detail Drawer (3-Column MSDS Dossier) Full Phrases
+  "Khu A: Dễ cháy": "Zone A: Flammable",
+  "Khu B: Độc hại / CMR": "Zone B: Toxic / CMR",
+  "Khu C: Ăn mòn": "Zone C: Corrosive",
+  "Khu D: Thường": "Zone D: General",
+  "Khu E: Chờ MSDS": "Zone E: Pending MSDS",
+  "📏 Khoảng cách tường/lối đi:": "📏 Wall/Aisle Clearance:",
+  "📦 Xếp chồng tối đa:": "📦 Max Stacking:",
+  "2 tầng": "2 tiers",
+  "Kho chống cháy nổ (Khu A), nhiệt độ < 30°C, thông gió cưỡng bức, nối dây tiếp địa chống tĩnh điện, khay chống tràn ≥ 110%.": "Explosion-proof room (Zone A), temp < 30°C, forced ventilation, ESD grounding, and ≥110% spill containment bunds.",
+  "Bình bột khô ABC, khí CO₂ hoặc bọt chống cồn (Alcohol-resistant foam). CẤM dùng tia nước áp lực mạnh (gây cháy lan).": "ABC dry powder, CO₂, or alcohol-resistant foam extinguishers. DO NOT use high-pressure water jets (spreads fire).",
+  "Phun sương nước, bọt chữa cháy, bột khô ABC hoặc CO₂ phù hợp với vật liệu bao bì xung quanh.": "Water spray, firefighting foam, ABC dry powder, or CO₂ suitable for surrounding packaging materials.",
+  "Tủ/khu vực có khóa niêm phong (Khu B), hút khí cục bộ, khô ráo tuyệt đối, cách ly nguồn ẩm và nhóm Polyol/Amin.": "Locked cabinet/zone (Zone B), local exhaust ventilation, strictly dry, isolated from moisture and Polyols/Amines.",
+  "Khu vực khô ráo, thoáng mát (< 30°C), đặt trên pallet/khay tiêu chuẩn, tránh ánh nắng trực tiếp.": "Cool, dry, well-ventilated area (< 30°C), stored on standard pallets/trays away from direct sunlight.",
+  "chất lỏng/hơi dễ cháy (GHS02)": "flammable liquid/vapor (GHS02)",
+  "gây ăn mòn/tổn thương mắt nghiêm trọng (GHS05)": "corrosive/severe eye damage (GHS05)",
+  "Tín hiệu GHS: DANGER (NGUY HIỂM)": "GHS Signal Word: DANGER",
+  "Tín hiệu GHS: WARNING (CẢNH BÁO)": "GHS Signal Word: WARNING",
+  "Tín hiệu GHS: KHÔNG CÓ TỪ CẢNH BÁO": "GHS Signal Word: NO SIGNAL WORD",
+  "KHÔNG": "NO",
+  "⚠️ ĐÚNG": "⚠️ YES",
+  "Sau PPE:": "After PPE:",
+  "■ Viền liền đậm:": "■ Solid Border:",
+  "Sau PPE (Thực tế)": "After PPE (Actual)",
+  "□ Viền nét đứt:": "□ Dashed Border:",
+  "Trước PPE": "Before PPE",
+  "Giải thích chi tiết cách tính điểm:": "Detailed Score Calculation Breakdown:",
+  "MSDS Mục 7, 5 & 13": "MSDS Sec. 7, 5 & 13",
+  "MSDS Mục 4 & 6": "MSDS Sec. 4 & 6",
+  "Điều kiện bảo quản tiêu chuẩn:": "Standard Storage Conditions:",
+  "Phương tiện chữa cháy phù hợp:": "Suitable Extinguishing Media:",
+  "Kiểm soát bao bì & Chống tràn đổ:": "Packaging & Spill Containment Control:",
+  "Luôn đậy kín nắp van sau khi chiết rót; đặt trên khay hứng tràn dung tích ≥ 110% và kiểm tra rò rỉ đầu ca làm việc.": "Always keep valves/caps tightly closed after dispensing; place on ≥110% spill containment trays and inspect for leaks at shift start.",
+  "Quản lý bao bì & Chất thải sau sử dụng:": "Used Packaging & Waste Management:",
+  "Chất thải nguy hại (CTNH) — Thu gom vào phuy/thùng kín dán nhãn cảnh báo, bàn giao đơn vị có chức năng xử lý.": "Hazardous Waste — Collect in sealed warning-labeled drums and hand over to a licensed disposal contractor.",
+  "Chất thải công nghiệp thông thường — Thu gom bao bì rỗng về khu tập kết quy định của nhà máy.": "General Industrial Waste — Collect empty containers at the designated plant waste area.",
+  "🦺 Trang bị bảo hộ cá nhân (PPE) bắt buộc:": "🦺 Mandatory Personal Protective Equipment (PPE):",
+  "⚠️ Rủi ro tiềm ẩn chính:": "⚠️ Key Potential Hazards:",
+  "🛡️ Biện pháp phòng ngừa thao tác:": "🛡️ Operational Prevention Measures:",
+  "Hít phải hơi:": "Inhalation:",
+  "Tiếp xúc da:": "Skin Contact:",
+  "Bắn vào mắt:": "Eye Contact:",
+  "Nuốt phải:": "Ingestion:",
+  "Đưa ngay nạn nhân ra nơi thoáng khí, nới lỏng cổ áo, giữ ấm. Nếu ngừng thở, hô hấp nhân tạo và chuyển y tế kèm MSDS.": "Move victim immediately to fresh air, loosen tight clothing, and keep warm. If not breathing, give artificial respiration and seek medical care with MSDS.",
+  "Di chuyển ra khu vực không khí trong lành, nghỉ ngơi và theo dõi nếu có kích ứng hô hấp.": "Move to fresh air, rest, and monitor if respiratory irritation occurs.",
+  "Cởi bỏ ngay quần áo nhiễm bẩn; xối rửa liên tục dưới vòi nước sạch tối thiểu 15–20 phút và đi khám chuyên khoa.": "Remove contaminated clothing immediately; flush skin continuously with clean water for at least 15–20 mins and seek medical attention.",
+  "Rửa sạch vùng da tiếp xúc bằng nhiều xà phòng và nước sạch; giặt sạch quần áo trước khi tái sử dụng.": "Wash affected skin thoroughly with plenty of soap and clean water; launder contaminated clothing before reuse.",
+  "Mở rộng mí mắt và xối rửa liên tục tại bồn rửa mắt khẩn cấp ít nhất 15 phút; tháo kính áp tròng nếu có và đi cấp cứu.": "Hold eyelids apart and flush continuously at an emergency eyewash station for at least 15 mins; remove contact lenses if present and seek emergency care.",
+  "Rửa nhẹ nhàng bằng nước sạch trong vài phút; đến cơ sở y tế nếu tình trạng đỏ/cộm mắt kéo dài.": "Rinse cautiously with clean water for several minutes; seek medical advice if eye irritation persists.",
+  "Súc miệng bằng nước sạch. TUYỆT ĐỐI KHÔNG tự ý gây nôn (nguy cơ sặc hơi dung môi vào phổi); đưa đi cấp cứu ngay.": "Rinse mouth with clean water. DO NOT induce vomiting (aspiration hazard); seek immediate emergency medical care.",
+  "Súc miệng sạch, uống 1–2 ly nước nhỏ nếu nạn nhân còn tỉnh táo và liên hệ bộ phận y tế.": "Rinse mouth thoroughly, drink 1–2 small glasses of water if conscious, and contact medical personnel.",
+  "🚨 Quy trình xử lý sự cố tràn đổ / cháy nổ:": "🚨 Spill / Fire Emergency Response Procedure:",
+  "Spill Kit & Rửa mắt:": "Spill Kit & Eyewash:",
+  "Cấp cứu / PCCC:": "Emergency / Fire Dept:",
+  "115 • 114 • HSE Nội bộ": "115 • 114 • Internal HSE",
+  "• Nhãn phụ tiếng Việt & GHS:": "• Secondary & GHS Labels:",
+  "Bắt buộc": "Mandatory",
+  "• Khay chống tràn 110%:": "• 110% Spill Bunds:",
+  "• Bản cứng MSDS tại tủ kho:": "• Hardcopy MSDS at Cabinet:",
+  "Sẵn sàng": "Ready",
+  "• Định mức cấp phát xưởng:": "• Workshop Issue Quota:",
+  "Theo ca SX": "Per Shift",
+  "🛑 Tuyệt đối cách ly (≥ 3m) khỏi nhóm xung đột:": "🛑 Strictly Segregate (≥ 3m) from Incompatible Groups:",
+  "Cấm xếp chung với nhóm Polyol/Glycol (PS43, PC18, PC20), nước, cồn và chất ăn mòn (tỏa nhiệt sinh khí CO₂).": "Do not store with Polyols/Glycols (PS43, PC18, PC20), water, alcohols, or corrosives (exothermic reaction generating CO₂ gas).",
+  "Cấm xếp chung với chất ăn mòn (PS08), chất độc/CMR (Khu B), chất oxy hóa và nguồn phát tia lửa điện.": "Do not store with corrosives (PS08), toxic/CMR substances (Zone B), oxidizers, or ignition sources.",
+  "Tránh đặt cạnh nhóm Isocyanate (PS44, CH47, CH52, CH53) và dung môi dễ cháy Khu A.": "Keep away from Isocyanates (PS44, CH47, CH52, CH53) and Zone A flammable solvents.",
+  "Tách biệt hoàn toàn khỏi dung môi dễ cháy Khu A, chất oxy hóa và hóa chất chưa rõ MSDS Khu E.": "Strictly isolate from Zone A flammables, oxidizers, and unverified Zone E chemicals.",
+  "Bố trí khay chống tràn độc lập, không ghép chung với các phân khu khác.": "Place on an independent spill tray; do not combine with other storage zones.",
+
+  // Risk Engine Dynamic Explanations
+  "Hóa chất thông thường, chưa ghi nhận cảnh báo nguy hại nghiêm trọng (Mức 1/5).": "General chemical with no severe hazard warnings recorded (Level 1/5).",
+  "Chưa có phiếu MSDS nên chưa xác minh được độc tính — áp dụng mức cảnh báo phòng ngừa cao (Mức 4/5).": "Missing MSDS; toxicity unverified — precautionary high warning applied (Level 4/5).",
+  "Gây kích ứng da/mắt/hô hấp (GHS07) hoặc độc hại sinh vật thủy sinh (GHS09) (Mức 3/5).": "Causes skin/eye/respiratory irritation (GHS07) or aquatic toxicity (GHS09) (Level 3/5).",
+  "Nguy cơ bỏng nhiệt khi gia nhiệt sử dụng, độc tính hóa học thấp (Mức 2/5).": "Thermal burn risk when heated for application; low chemical toxicity (Level 2/5).",
+  "Hơi dung môi nặng hơn không khí, dễ tích tụ sát sàn và bắt lửa khi gặp tia lửa điện, tĩnh điện hoặc nguồn nhiệt.": "Solvent vapors are heavier than air, accumulating near the floor and igniting from sparks, static, or heat.",
+  "Tiếp địa chống tĩnh điện khi chiết rót từ phuy; cấm tuyệt đối lửa trần, hàn cắt và thiết bị điện không phòng nổ trong bán kính 5m.": "Apply ESD grounding when dispensing from drums; strictly ban open flames, hot work, and non-Ex electrical devices within 5m.",
+  "Cháy nhỏ: Dùng bình chữa cháy bột ABC hoặc khí CO₂ (không dùng tia nước mạnh làm cháy lan). Sơ tán và gọi PCCC nếu cháy lớn.": "Small fire: Use ABC dry powder or CO₂ extinguishers (avoid strong water jets). Evacuate and call Fire Dept for large fires.",
+  "Gốc Isocyanate phản ứng mạnh với nước/hơi ẩm sinh khí CO₂ gây phồng nổ thùng kín; hít phải gây hen suyễn nghề nghiệp hoặc nghi ngờ ung thư.": "Isocyanates react vigorously with water/moisture releasing CO₂ gas that can rupture sealed drums; inhalation may cause asthma or cancer.",
+  "Đậy kín nắp ngay sau khi mở, tránh tuyệt đối hơi ẩm, nước, cồn và Polyol; thao tác dưới chụp hút khí cục bộ.": "Seal tightly immediately after opening; strictly avoid moisture, water, alcohols, and Polyols; handle under local exhaust hood.",
+  "Tràn đổ: Rắc cát khô/chất thấm trơ (tuyệt đối không xịt nước rửa trực tiếp). Hít phải hơi: Đưa ra nơi thoáng khí, giữ ấm và chuyển y tế ngay.": "Spill: Cover with dry sand/inert absorbent (never spray water directly). Inhalation: Move to fresh air, keep warm, and seek immediate medical care.",
+  "Gây bỏng hóa chất sâu trên da và tổn thương giác mạc mắt không hồi phục nếu bắn tóe.": "Causes severe deep skin burns and irreversible corneal eye damage upon splashing.",
+  "Đặt trên khay nhựa HDPE chống ăn mòn riêng biệt; đeo kính bảo hộ kín (goggles) và găng tay Nitrile/Neoprene dày.": "Store on dedicated corrosion-resistant HDPE trays; wear sealed goggles and heavy-duty Nitrile/Neoprene gloves.",
+  "Dính mắt/da: Xối rửa liên tục dưới vòi nước sạch hoặc bồn rửa mắt khẩn cấp tối thiểu 15–20 phút, tháo bỏ quần áo nhiễm bẩn và đi cấp cứu.": "Eye/skin contact: Flush continuously with clean water or emergency eyewash for 15–20 mins, remove contaminated clothing, and seek emergency care.",
+  "Tích lũy độc tính lên gan, thận, hệ thần kinh trung ương (gây chóng mặt, ngất) hoặc nguy cơ CMR khi tiếp xúc lặp lại.": "Cumulative toxicity to liver, kidneys, central nervous system (dizziness, fainting), or CMR hazard upon repeated exposure.",
+  "Bắt buộc đeo mặt nạ phòng độc phin lọc hơi hữu cơ (Organic Vapor) khi pha trộn/vệ sinh; giới hạn thời gian tiếp xúc liên tục.": "Mandatory Organic Vapor (OV) respirator during mixing/cleaning; limit continuous exposure duration.",
+  "Ngộ độc qua đường thở/nuốt: Đưa nạn nhân ra nơi thông thoáng, giữ tư thế hồi phục; không tự ý gây nôn nếu nuốt phải dung môi, mang theo MSDS đến bệnh viện.": "Inhalation/ingestion poisoning: Move to fresh air in recovery position; do not induce vomiting if solvent swallowed; bring MSDS to hospital.",
+  "Độc tính cao với thủy sinh; rò rỉ ra cống thoát nước gây ô nhiễm nguồn nước nghiêm trọng.": "Highly toxic to aquatic life; leaks entering drains cause severe water pollution.",
+  "100% thùng chứa phải đặt trên bồn/khay chống tràn (Secondary Containment) có dung tích ≥ 110% thùng lớn nhất.": "100% of containers must sit on secondary spill containment bunds/trays with capacity ≥ 110% of the largest drum.",
+  "Cô lập ngay miệng cống thoát nước bằng phao quây thấm dầu/hóa chất (Spill Kit), thu gom chất thải vào thùng nguy hại dán nhãn.": "Immediately block storm drains using Spill Kit absorbent booms; collect waste into labeled hazardous waste drums.",
+  "Bảo quản trên pallet khô ráo, thoáng mát (< 30°C), đeo găng tay và kính bảo hộ tiêu chuẩn khi thao tác.": "Store on dry, cool pallets (< 30°C); wear standard protective gloves and safety glasses during handling.",
+  "Thu gom cơ học nếu đổ vãi; rửa sạch vùng da tiếp xúc bằng xà phòng và nhiều nước sạch.": "Collect mechanically if spilled; wash exposed skin with soap and plenty of clean water.",
+
+  // 9. Reference Modals (3 Hazard Groups, 5 Risk Groups, Drum Disposal SOP, 9 GHS, 3m/5m Chart)
+  "3 Nhóm Chính Nguy Hại Hóa Chất Theo Chuẩn Quốc Tế GHS (H-Codes)": "3 Main Chemical Hazard Groups per International GHS (H-Codes)",
+  "Hệ thống phân loại mã cảnh báo nguy hại (Hazard Statements - Mục 2 MSDS) & Quy chuẩn lưu kho FUCHUN": "Hazard Statement Classification (MSDS Sec. 2) & FUCHUN Warehouse Standards",
+  "CẤU TRÚC MÃ H": "H-CODE STRUCTURE",
+  "Mỗi mã": "Each",
+  "gồm 3 chữ số: Chữ số đầu tiên xác định": "code has 3 digits: The first digit identifies the",
+  "Nhóm nguy hại (2: Vật lý | 3: Sức khỏe | 4: Môi trường)": "Hazard Group (2: Physical | 3: Health | 4: Environmental)",
+  ", 2 số sau là số thứ tự phân loại.": ", and the last 2 digits indicate the sequential classification.",
+  "Tiêu chuẩn UN GHS Rev.10": "UN GHS Rev.10 Standard",
+
+  // Cột 1: Nhóm H2xx
+  "NHÓM H2xx": "GROUP H2xx",
+  "1. Nguy hại Vật lý": "1. Physical Hazards",
+  "Physical Hazards (Cháy • Nổ • Phản ứng)": "Physical Hazards (Fire • Explosion • Reactivity)",
+  "Nguy cơ phát sinh từ đặc tính lý - hóa gây": "Hazards arising from physicochemical properties causing",
+  "cháy nổ tức thì, tỏa nhiệt mạnh hoặc phá hủy cơ học": "instant fire/explosion, intense heat release, or mechanical destruction",
+  "khi gặp tia lửa điện, tĩnh điện, nhiệt độ cao hoặc chất không tương thích.": "upon contact with sparks, static electricity, high heat, or incompatible substances.",
+  "Danh mục mã H2xx tiêu biểu:": "Representative H2xx Codes:",
+  "Chất nổ không ổn định, nhạy va đập.": "Unstable explosives, sensitive to shock/impact.",
+  "Khí, sol khí, chất lỏng & rắn dễ cháy (H225: Rất dễ cháy).": "Flammable gases, aerosols, liquids & solids (H225: Highly flammable).",
+  "Chất tự phản ứng, peroxit hữu cơ.": "Self-reactive substances, organic peroxides.",
+  "Tự bốc cháy hoặc gặp nước sinh khí cháy.": "Pyrophoric or emits flammable gases in contact with water.",
+  "Khí, chất lỏng, chất rắn oxy hóa mạnh.": "Strong oxidizing gases, liquids, and solids.",
+  "Khí nén dưới áp suất; ăn mòn kim loại.": "Gases under pressure; corrosive to metals.",
+  "🏭 Kiểm soát tại FUCHUN:": "🏭 FUCHUN Controls:",
+  "Lưu trữ tại": "Store in",
+  "Khu A & Khu C": "Zone A & Zone C",
+  "; tiếp địa chống tĩnh điện, thiết bị điện phòng nổ (Ex), cấm tuyệt đối lửa trần.": "; apply ESD grounding, use explosion-proof (Ex) electrical equipment, and strictly ban open flames.",
+
+  // Cột 2: Nhóm H3xx
+  "NHÓM H3xx": "GROUP H3xx",
+  "2. Nguy hại Sức khỏe": "2. Health Hazards",
+  "Health Hazards (Độc cấp tính • CMR)": "Health Hazards (Acute Toxicity • CMR)",
+  "Tác động": "Causes",
+  "cấp tính hoặc tích lũy mãn tính": "acute or cumulative chronic effects",
+  "lên cơ thể người lao động thông qua 3 con đường xâm nhập chính:": "on workers' health through 3 primary routes of exposure:",
+  "Hít phải hơi/bụi, tiếp xúc da/mắt và nuốt phải": "Inhalation of vapors/dust, skin/eye contact, and ingestion",
+  "Danh mục mã H3xx tiêu biểu:": "Representative H3xx Codes:",
+  "Độc cấp tính (nuốt, tiếp xúc da, hít phải).": "Acute toxicity (oral, dermal, inhalation).",
+  "Bỏng da nghiêm trọng & tổn thương mắt.": "Severe skin burns & serious eye damage.",
+  "Hen suyễn nghề nghiệp, dị ứng da.": "Occupational asthma, allergic skin reactions.",
+  "Nhóm": "Group",
+  "(Đột biến gen, Ung thư H350/H351, Độc sinh sản).": "(Mutagenicity, Carcinogenicity H350/H351, Reproductive toxicity).",
+  "Tổn thương gan, thận, thần kinh trung ương.": "Damage to liver, kidneys, and central nervous system.",
+  "Khu B": "Zone B",
+  "(Tủ khóa 2 lớp); hút khí cục bộ, bắt buộc mặt nạ phin lọc OV (ISO 7010 M017) & khám bệnh nghề nghiệp.": "(Double-locked cabinet); local exhaust ventilation, mandatory OV cartridge respirator (ISO 7010 M017) & periodic occupational health exams.",
+
+  // Cột 3: Nhóm H4xx
+  "NHÓM H4xx": "GROUP H4xx",
+  "3. Nguy hại Môi trường": "3. Environmental Hazards",
+  "Environmental Hazards (Thủy sinh • Ozone)": "Environmental Hazards (Aquatic • Ozone)",
+  "Gây độc tính cao, khó phân hủy sinh học và tích lũy lâu dài trong": "Highly toxic, persistent, and bioaccumulative in",
+  "hệ sinh thái thủy sinh, nguồn nước mặt, đất ngầm": "aquatic ecosystems, surface water, and groundwater",
+  "hoặc làm suy giảm tầng ozone khí quyển.": "or depletes the stratospheric ozone layer.",
+  "Danh mục mã H4xx tiêu biểu:": "Representative H4xx Codes:",
+  "Rất độc đối với sinh vật thủy sinh (cấp tính).": "Very toxic to aquatic life (acute).",
+  "Độc / Có hại đối với sinh vật thủy sinh.": "Toxic / Harmful to aquatic life.",
+  "Rất độc thủy sinh với ảnh hưởng kéo dài.": "Very toxic to aquatic life with long-lasting effects.",
+  "Độc thủy sinh mãn tính, tích lũy sinh học.": "Chronic aquatic toxicity, bioaccumulative.",
+  "Gây hại sức khỏe cộng đồng & môi trường do phá hủy tầng ozone ở tầng bình lưu.": "Harms public health & environment by destroying ozone in the upper atmosphere.",
+  "100% đặt trên": "100% placed on",
+  "bồn chống tràn ≥ 110%": "≥ 110% spill containment bunds",
+  ", bố trí Spill Kit chặn cống thoát nước, thu gom bao bì thành Chất thải nguy hại.": ", deploy Spill Kits to block storm drains, and collect used containers as Hazardous Waste.",
+
+  // Chân trang Modal 3 Nhóm nguy hại
+  "Tra cứu chi tiết từng mã H-Code trên phiếu an toàn MSDS (Mục 2: Nhận diện mối nguy).": "Look up each specific H-Code on the Safety Data Sheet (MSDS Section 2: Hazard Identification).",
+  "5 Nhóm Chính Rủi Ro Hóa Chất Trong Vận Hành Doanh Nghiệp": "5 Main Chemical Risk Groups in Enterprise Operations",
+  "Mô hình 5 trụ cột đánh giá rủi ro toàn diện (Con người • Tài sản • Môi trường • Pháp lý • Thương hiệu) tại FUCHUN CORPORATION": "Comprehensive 5-Pillar Risk Assessment Model (People • Assets • Environment • Legal • Brand) at FUCHUN CORPORATION",
+  "Trực tiếp": "Direct",
+  "Quản trị": "Governance",
+  "Thương hiệu": "Brand",
+  "Nguy cơ tác động:": "Potential Impact Risks:",
+  "📌 Dấu hiệu nhận biết:": "📌 Key Indicators:",
+  "🛡️ Kiểm soát tại FUCHUN:": "🛡️ FUCHUN Controls:",
+
+  // Cột 1: Sức khỏe
+  "1. Sức khỏe": "1. Occupational Health",
+  "Con người & An toàn lao động": "People & Occupational Safety",
+  "Ngộ độc cấp tính, bỏng hóa chất, viêm da, hen suyễn nghề nghiệp hoặc bệnh mãn tính (ung thư, tổn thương gan/thận) do hít hơi dung môi hữu cơ, Isocyanate, bụi màu.": "Acute poisoning, chemical burns, dermatitis, occupational asthma, or chronic diseases (cancer, liver/kidney damage) from inhaling organic solvent vapors, Isocyanates, or pigment dust.",
+  "Mã": "Codes",
+  "H3xx": "H3xx",
+  ", nhãn GHS06/07/08, nhóm chất CMR, khu vực pha trộn & vệ sinh.": ", GHS06/07/08 labels, CMR substances, mixing & cleaning areas.",
+  "PPE chuẩn ISO 7010 (mặt nạ OV, găng Nitrile, kính kín), hút khí cục bộ & khám bệnh nghề nghiệp định kỳ.": "ISO 7010 PPE (OV respirator, Nitrile gloves, sealed goggles), local exhaust ventilation & periodic occupational health exams.",
+
+  // Cột 2: Cơ sở vật chất
+  "2. Cơ sở vật chất": "2. Facilities & Assets",
+  "Nhà xưởng, Máy móc & Sản xuất": "Plant, Machinery & Production",
+  "Hỏa hoạn, nổ hơi dung môi (Khu A), phản ứng sinh nhiệt phồng nổ thùng kín (Isocyanate + Polyol/Nước) hoặc hơi axit/kiềm ăn mòn kết cấu thép, kệ hàng và dây chuyền máy móc.": "Fire, solvent vapor explosion (Zone A), exothermic drum rupture (Isocyanate + Polyol/Water), or acid/alkali vapor corrosion of steel structures, racks, and machinery.",
+  "H2xx": "H2xx",
+  ", nhãn GHS01/02/03/05, xung đột nhóm trên Ma trận tương thích.": ", GHS01/02/03/05 labels, group conflicts on the Compatibility Matrix.",
+  "Phân khu A–E đúng quy chuẩn, tường chống cháy REI-120, tiếp địa tĩnh điện GND & PCCC tự động.": "Standardized Zone A–E segregation, REI-120 fire walls, ESD grounding (GND) & automatic fire suppression.",
+
+  // Cột 3: Môi trường
+  "3. Môi trường": "3. Environment",
+  "Đất, Nguồn nước & Khí thải": "Soil, Water & Air Emissions",
+  "Rò rỉ, tràn đổ hóa chất chảy xuống cống thoát nước gây ô nhiễm nguồn nước mặt, ngấm đất ngầm, phát tán khí thải VOC vượt ngưỡng và gây chết sinh vật thủy sinh.": "Chemical leaks/spills entering storm drains causing surface water pollution, groundwater contamination, excessive VOC emissions, and aquatic toxicity.",
+  "H4xx": "H4xx",
+  ", nhãn GHS09, phuy chiết rót dung tích lớn & vỏ thùng sau sử dụng.": ", GHS09 label, large dispensing drums & used chemical containers.",
+  "100% bồn chống tràn ≥ 110%, Spill Kit chặn cống thoát nước, xử lý vỏ thùng theo SOP-HSE-05.": "100% ≥110% spill containment bunds, Spill Kits blocking storm drains, and drum disposal per SOP-HSE-05.",
+
+  // Cột 4: Pháp lý
+  "4. Pháp lý": "4. Legal & Regulatory",
+  "Tuân thủ Luật & Nghị định": "Laws & Regulatory Compliance",
+  "Bị xử phạt hành chính, đình chỉ dây chuyền hoặc thu hồi giấy phép khi thanh tra phát hiện thiếu MSDS, MSDS quá hạn 3 năm, thiếu nhãn phụ GHS hoặc sai quy định PCCC/CTNH.": "Administrative fines, production suspension, or license revocation if inspections find missing MSDS, expired 3-year MSDS, missing GHS labels, or fire/hazardous waste violations.",
+  "Cảnh báo": "Alerts for",
+  "Quá hạn MSDS 3 năm": "Expired 3-Year MSDS",
+  ", hóa chất mới chưa khai báo, tem nhãn bong tróc.": ", undeclared new chemicals, or peeling/damaged labels.",
+  "Cảnh báo tự động hạn MSDS trên WMS, cách ly mã thiếu MSDS tại": "Automated MSDS expiry alerts on WMS, quarantine missing-MSDS items in",
+  "& in đủ tem phụ GHS.": "& print complete secondary GHS labels.",
+
+  // Cột 5: Hình ảnh công ty
+  "5. Hình ảnh công ty": "5. Corporate Reputation",
+  "Uy tín & Audit Khách hàng": "Brand Trust & Customer Audits",
+  "Để xảy ra sự cố cháy nổ, tai nạn hóa chất hoặc rớt Audit (HSE, ESG, ZDHC/RSL) từ đối tác (": "Fires, chemical accidents, or failing partner audits (HSE, ESG, ZDHC/RSL) from customers (",
+  "Decathlon, Jalas, Richter, Lurchi, PAX": "Decathlon, Jalas, Richter, Lurchi, PAX",
+  ") làm mất niềm tin thương hiệu và giảm đơn hàng.": ") damages brand reputation and reduces customer orders.",
+  "Điểm đánh giá Audit nhà máy, khiếu nại môi trường, báo cáo tuân thủ RSL/ZDHC.": "Factory audit scores, environmental complaints, and RSL/ZDHC compliance reports.",
+  "Số hóa 100% dữ liệu kho trên WMS, truy xuất tức thì hồ sơ MSDS & báo cáo đánh giá rủi ro khi Audit.": "100% digitized warehouse records on WMS for instant MSDS retrieval & risk assessment reports during audits.",
+
+  // Thanh Nguyên tắc quản trị & Chân trang Modal 5 Nhóm rủi ro
+  "NGUYÊN TẮC QUẢN TRỊ": "GOVERNANCE PRINCIPLE",
+  "Một sự cố hóa chất đơn lẻ (như rò rỉ hoặc cháy nổ) thường kích hoạt": "A single chemical incident (such as a leak or fire) often triggers a",
+  "hiệu ứng domino": "domino effect",
+  "kéo theo đồng thời cả": "simultaneously impacting all",
+  "5 nhóm rủi ro": "5 risk groups",
+  "trên. Kiểm soát tốt từ khâu nhập kho & phân khu A–E sẽ triệt tiêu rủi ro ngay từ gốc.": "above. Strict control from receiving to Zone A–E segregation eliminates risks at the source.",
+  "5 nhóm rủi ro này là cơ sở để xây dựng ma trận đánh giá": "These 5 risk groups form the foundation for the",
+  "và": "and",
+  "trong phần mềm.": "risk assessment matrices in the system.",
+  "Quy Trình Xử Lý Thùng Hóa Chất Sau Khi Sử Dụng (5 Bước Chuẩn SOP-HSE-05)": "Used Chemical Drum Disposal Procedure (5-Step SOP-HSE-05)",
+  "Quy trình khép kín từ Nhận diện → Làm rỗng → Súc rửa trung hòa → Kiểm tra khô → Phân loại Tái sử dụng / CTNH tại FUCHUN": "Closed-loop procedure from Identification → Emptying → Rinsing & Neutralization → Drying & Inspection → Reuse / Hazardous Waste Classification at FUCHUN",
+
+  // Thanh Nguyên tắc cấm
+  "NGUYÊN TẮC CẤM": "PROHIBITED ACTIONS",
+  "Tuyệt đối": "Strictly",
+  "không đổ hóa chất tồn dư / nước rửa chưa xử lý ra cống thoát nước chung": "do not discharge residual chemicals or untreated rinse water into public drains",
+  "cấm tái sử dụng vỏ thùng hóa chất cho thực phẩm hoặc nước uống.": "never reuse empty chemical drums for food or drinking water.",
+  "Chuẩn Luật BVMT & Nghị định 08/2022": "Environmental Law & Decree 08/2022 Compliant",
+
+  // Bước 01
+  "Nhận diện & Bảo hộ (PPE)": "Identification & PPE",
+  "Xác định loại hóa chất cũ (axit, bazơ, dung môi hữu cơ, dầu nhớt...) qua nhãn phụ GHS hoặc phiếu": "Identify residual chemical type (acid, alkali, organic solvent, oil...) via GHS secondary label or",
+  "SDS / MSDS": "SDS / MSDS",
+  "Đeo đủ PPE:": "Wear full PPE:",
+  "găng tay, kính/mặt nạ chống hóa chất, quần áo bảo hộ, ủng": "chemical-resistant gloves, goggles/respirator, protective suit, and safety boots",
+  "; thao tác tại nơi thông thoáng.": "; work in a well-ventilated area.",
+  "Với thùng chứa": "For drums containing",
+  "dung môi dễ cháy": "flammable solvents",
+  ", phải xả hơi dư và": ", vent residual vapors and",
+  "kẹp dây tiếp địa chống tĩnh điện (GND)": "attach ESD grounding clamps (GND)",
+  "trước khi mở nắp.": "before opening lids.",
+  "🧰 Yêu cầu đầu vào:": "🧰 Input Requirements:",
+  "Phiếu MSDS gốc + Bộ PPE ISO 7010 + Dây tiếp địa.": "Original MSDS + ISO 7010 PPE Kit + Grounding Wire.",
+
+  // Bước 02
+  "Làm rỗng & Xử lý tồn dư": "Emptying & Residue Handling",
+  "Nghiêng, trút hoặc dùng bơm chuyên dụng hút kiệt hóa chất còn sót lại vào bồn/can chứa tương ứng.": "Tilt, drain, or use a dedicated pump to completely transfer residual chemicals into matching tanks/cans.",
+  "Dùng": "Use",
+  "vật liệu thấm hút trơ (mùn cưa, giẻ lau, tấm thấm Spill Kit)": "inert absorbent materials (sawdust, rags, Spill Kit pads)",
+  "để thu gom lượng cặn dư nhỏ bám đáy.": "to collect minor bottom residues.",
+  "Cấm đổ thẳng ra cống chung:": "Do not pour into storm drains:",
+  "Thu gom toàn bộ dịch dư về bồn chứa chất thải hoặc giao đơn vị có chức năng.": "Collect all residual liquids into waste holding tanks or hand over to a licensed contractor.",
+  "🧰 Dụng cụ thực hiện:": "🧰 Required Tools:",
+  "Bơm hút tay/khí nén, khay chống tràn & Spill Kit.": "Manual/pneumatic transfer pump, spill tray & Spill Kit.",
+
+  // Bước 03
+  "Súc rửa & Trung hòa": "Rinsing & Neutralization",
+  "Tráng sơ bằng nước hoặc dung môi phù hợp (": "Pre-rinse with water or a compatible solvent (",
+  "tuyệt đối tránh trộn lẫn chất gây phản ứng nguy hiểm": "strictly avoid mixing substances that cause hazardous reactions",
+  ").": ").",
+  "Tẩy cặn chuyên dụng: trung hòa nhẹ với axit/bazơ; dùng chất tẩy kiềm/dung môi cho dầu mỡ, cặn hữu cơ; kết hợp vòi áp lực cao.": "Targeted descaling: mildly neutralize acids/alkalis; use alkaline cleaners/solvents for oils & organic residues with high-pressure washing.",
+  "Tráng lại bằng nước sạch tới khi đạt": "Final rinse with clean water until reaching",
+  "pH trung tính (6.5–7.5)": "neutral pH (6.5–7.5)",
+  "và hết cặn (tham khảo hướng dẫn": "with no residue remaining (refer to",
+  "HTS CHEM": "HTS CHEM",
+  "🧰 Tiêu chuẩn đạt:": "🧰 Acceptance Standard:",
+  "Nước tráng cuối trong suốt, giấy quỳ/máy đo pH ≈ 7.": "Clear final rinse water, litmus paper/pH meter ≈ 7.",
+
+  // Bước 04
+  "Làm khô & Kiểm tra thùng": "Drying & Drum Inspection",
+  "Làm khô hoàn toàn:": "Complete drying:",
+  "Rút sạch nước đọng, thổi khô bằng khí nén (đảm bảo an toàn chống tĩnh điện) hoặc úp ngược để ráo cả trong lẫn ngoài thùng.": "Drain standing water, blow dry with ESD-safe compressed air, or invert to air-dry both inside and outside.",
+  "Kiểm tra kỹ thuật:": "Technical inspection:",
+  "Đánh giá độ kín nắp/gioăng cao su, mức độ ăn mòn vách thùng, tình trạng móp méo, nứt gãy hoặc dấu hiệu rò rỉ.": "Check lid/gasket sealing integrity, wall corrosion, dents, cracks, or any signs of leakage.",
+  "🧰 Tiêu chí đánh giá:": "🧰 Inspection Criteria:",
+  "Khô ráo 100%, không mùi lạ, thân & nắp nguyên vẹn.": "100% dry, odor-free, intact body & lid.",
+
+  // Bước 05
+  "Phân loại Tái dùng / CTNH": "Reuse / Hazardous Waste Sorting",
+  "♻️ Tái sử dụng nội bộ:": "♻️ Internal Reuse:",
+  "Thùng nguyên vẹn, sạch đạt chuẩn, chỉ dùng lại cho": "Intact, clean drums may only be reused for",
+  "đúng hóa chất tương thích": "compatible chemicals",
+  "Cấm dùng đựng thực phẩm / nước uống.": "Never use for food or drinking water.",
+  "☣️ Xử lý chất thải nguy hại:": "☣️ Hazardous Waste Disposal:",
+  "Thùng hư hỏng hoặc nhiễm bẩn khó làm sạch phải lưu giữ tại kho CTNH và giao": "Damaged or hard-to-clean drums must be stored in the hazardous waste warehouse and handed over to a",
+  "đơn vị có giấy phép xử lý.": "licensed waste treatment contractor.",
+  "🧰 Hồ sơ lưu trữ:": "🧰 Documentation:",
+  "Tem nhãn mới (nếu tái dùng) hoặc Chứng từ CTNH.": "New GHS label (if reused) or Hazardous Waste Manifest.",
+
+  // Bảng hướng dẫn súc rửa Bước 03
+  "Bảng hướng dẫn chọn dung dịch súc rửa & trung hòa theo nhóm hóa chất (Bước 03)": "Rinsing & Neutralization Agent Selection Guide by Chemical Group (Step 03)",
+  "Thu gom 100% nước thải sau rửa về bể xử lý": "Collect 100% of rinse wastewater into treatment tank",
+  "1. Nhóm Axit (Khu C)": "1. Acid Group (Zone C)",
+  "Tráng nước → Trung hòa bằng dung dịch kiềm loãng (Na₂CO₃ / NaHCO₃) → Tráng sạch tới pH ≈ 7.": "Water rinse → Neutralize with dilute alkali (Na₂CO₃ / NaHCO₃) → Rinse clean to pH ≈ 7.",
+  "2. Nhóm Bazơ / Kiềm (Khu C)": "2. Base / Alkali Group (Zone C)",
+  "Tráng nước → Trung hòa bằng axit yếu loãng (Axit Citric / Axetic loãng) → Tráng sạch tới pH ≈ 7.": "Water rinse → Neutralize with dilute weak acid (Citric / Acetic acid) → Rinse clean to pH ≈ 7.",
+  "3. Dầu nhớt & Cặn hữu cơ": "3. Oils & Organic Residues",
+  "Dùng chất tẩy rửa kiềm công nghiệp hoặc dung môi chuyên dụng (HTS CHEM) + xịt rửa áp lực cao.": "Use industrial alkaline detergent or specialized solvent (HTS CHEM) + high-pressure wash.",
+  "4. Nhóm Isocyanate (Khu B)": "4. Isocyanate Group (Zone B)",
+  "Cấm xịt nước trực tiếp khi còn cặn đặc!": "Do not spray water directly onto thick residues!",
+  "Dùng dung môi trơ/chất khử chuyên dụng, sau đó chuyển giao CTNH.": "Use inert solvent/dedicated neutralizer, then dispose as hazardous waste.",
+
+  // Chân trang Modal Quy trình xử lý thùng
+  "Tuân thủ nghiêm ngặt quy trình 5 bước để đảm bảo an toàn PCCC, môi trường và đánh giá Audit HSE.": "Strictly follow this 5-step procedure to ensure fire safety, environmental compliance, and HSE audit readiness.",
+  "Bộ 9 Biểu Tượng Cảnh Báo Nguy Hại Chuẩn Quốc Tế (GHS)": "9 International GHS Hazard Pictograms",
+  "Hiển thị trực tiếp từ thư mục IMAGE/ (GHS01.png – GHS09.png)": "Displayed directly from IMAGE/ directory (GHS01.png – GHS09.png)",
+  "Chất nổ (Explosive)": "Explosive",
+  "Chất nổ không ổn định, tự phản ứng hoặc peroxit hữu cơ.": "Unstable explosives, self-reactive substances, or organic peroxides.",
+  "Dễ cháy (Flammable)": "Flammable",
+  "Chất lỏng, khí, sol khí hoặc chất rắn dễ bắt lửa.": "Flammable gases, aerosols, liquids, or solids.",
+  "Chất oxy hóa (Oxidizing)": "Oxidizing",
+  "Có thể gây cháy hoặc làm tăng cường đám cháy.": "May cause or intensify fire; oxidizer.",
+  "Khí nén (Compressed Gas)": "Compressed Gas",
+  "Chứa khí dưới áp suất cao; có thể nổ nếu đun nóng.": "Contains gas under pressure; may explode if heated.",
+  "Ăn mòn (Corrosive)": "Corrosive",
+  "Gây bỏng da nghiêm trọng, hỏng mắt và ăn mòn kim loại.": "Causes severe skin burns, eye damage, and corrodes metals.",
+  "Độc cấp tính (Toxic)": "Acute Toxicity (Toxic)",
+  "Gây tử vong hoặc ngộ độc cấp tính nếu hít, nuốt hoặc tiếp xúc da.": "Fatal or toxic if inhaled, swallowed, or in contact with skin.",
+  "Có hại / Kích ứng (Harmful)": "Harmful / Irritant",
+  "Kích ứng da, mắt, đường hô hấp; gây chóng mặt hoặc dị ứng.": "Causes skin, eye, or respiratory irritation; drowsiness or allergy.",
+  "Nguy cơ sức khỏe (Health Hazard)": "Health Hazard",
+  "Gây ung thư (CMR), đột biến gen, độc sinh sản hoặc tổn thương cơ quan.": "May cause cancer (CMR), genetic defects, reproductive toxicity, or organ damage.",
+  "Nguy cơ môi trường (Environment)": "Environmental Hazard",
+  "Độc hại cao đối với sinh vật thủy sinh và hệ sinh thái nước.": "Very toxic to aquatic life with long-lasting effects.",
+  "Bảng 1. Phân chia hóa chất có đặc tính không tương thích (Quy chuẩn 3m / 5m)": "Table 1. Segregation of Incompatible Chemicals (3m / 5m Standard)",
+  "Hiển thị chuẩn vector sắc nét 100% — Rê chuột lên từng hàng để dò đối chiếu nhanh.": "100% crisp vector display — Hover over any row or cell to crosshair-scan.",
+  "Mở ảnh gốc tab mới": "Open Original Image in New Tab",
+  "Tùy Chọn Nội Dung Xuất Báo Cáo PDF": "Customize PDF Report Export Content",
+  "Lựa chọn các cột dữ liệu, phạm vi hóa chất và định dạng trang trước khi xuất file PDF": "Select data columns, chemical scope, and page orientation before exporting PDF",
+  "1. Phạm vi dữ liệu & Định dạng trang in": "1. Data Scope & Page Layout",
+  "Nguồn dữ liệu hóa chất:": "Chemical Data Source:",
+  "Danh sách đang lọc trên bảng (": "Currently filtered list on table (",
+  "Toàn bộ danh mục trong kho (": "Entire warehouse inventory (",
+  "Khổ giấy & Chân trang ký duyệt:": "Paper Orientation & Approval Footer:",
+  "Khổ A4 Ngang": "A4 Landscape",
+  "Khổ A4 Dọc": "A4 Portrait",
+  "Hiển thị khung chữ ký xác nhận (Thủ kho & HSE)": "Include approval signature block (Warehouse Keeper & HSE)",
+  "2. Chọn các cột nội dung muốn xuất (": "2. Select Columns to Export (",
+  "Chọn tất cả": "Select All",
+  "Mẫu gọn (8 cột)": "Compact (8 Cols)",
+  "Bỏ chọn": "Deselect All",
+  "1. Số thứ tự (STT)": "1. Serial No. (No.)",
+  "2. Khách hàng (Logo)": "2. Customer (Logo)",
+  "3. Mã FC & Trạng thái": "3. FC Code & Status",
+  "4. Tên hóa chất & Đặc tính": "4. Chemical Name & Specs",
+  "5. Khu lưu trữ & Bộ phận": "5. Storage Zone & Dept.",
+  "6. Biển báo nguy hại GHS": "6. GHS Hazard Pictograms",
+  "7. Điểm đánh giá Rủi ro": "7. Risk Assessment Score",
+  "8. Hạn MSDS (Chu kỳ 3 năm)": "8. MSDS Expiry (3-Yr Cycle)",
+  "9. Thành phần & Số CAS": "9. Components & CAS No.",
+  "10. Cảnh báo nguy hiểm gốc": "10. Original Hazard Statements",
+  "11. Bảo hộ PPE (ISO 7010)": "11. PPE Requirements (ISO 7010)",
+  "12. Quy cách / Kho / NCC": "12. Pack / Location / Supplier",
+  "Bảng PDF sẽ tự động co giãn độ rộng vừa khít với các cột bạn đã chọn.": "The PDF table will automatically adjust column widths to fit your selected fields.",
+  "Tiến hành xuất PDF": "Generate & Export PDF",
+  "Lọc nhanh theo mức độ:": "Quick filter by level:",
+  "🟢 Tương thích": "🟢 Compatible",
+  "⚪ Cách ly tối thiểu": "⚪ Min. Segregation",
+  "⬛ Cách ly ≥ 3m": "⬛ Segregate ≥ 3m",
+  "🟨 Tủ / Kho riêng": "🟨 Separate Cabinet/Room",
+  "🟥 Cách ly ≥ 5m & Khu riêng": "🟥 Segregate ≥ 5m & Zone",
+  "Hiện tất cả": "Show All",
+  "💡 ": "💡 ",
+  "Hướng dẫn người mới:": "Beginner Guide:",
+  "Rê chuột hoặc bấm vào một ô bất kỳ để tự động dò hàng ngang & cột dọc.": "Hover or click any cell to automatically highlight its row & column.",
+  "Phân loại hóa chất nguy hiểm theo GHS & Hàng hóa nguy hiểm": "Hazardous Chemical Classification per GHS & Dangerous Goods",
+  "Khí dễ cháy": "Flammable Gases",
+  "Khí nén": "Compressed Gases",
+  "Chất lỏng dễ cháy": "Flammable Liquids",
+  "Chất rắn dễ cháy": "Flammable Solids",
+  "Chất oxy hoá & Peroxyt hữu cơ": "Oxidizers & Organic Peroxides",
+  "Độc cấp tính": "Acute Toxicity",
+  "Các chất ăn mòn": "Corrosives",
+  "Khí không dễ cháy, không độc hại": "Non-Flammable, Non-Toxic Gases",
+  "Chất rắn dễ cháy, chất tự phản ứng": "Flammable Solids, Self-Reactive",
+  "Chất có khả năng tự bốc cháy": "Spontaneously Combustible",
+  "Chất khi tiếp xúc với nước tạo ra khí dễ cháy": "Dangerous When Wet (Emits Flammable Gas)",
+  "Chất tiếp xúc nước tạo ra khí dễ cháy": "Dangerous When Wet (Emits Flammable Gas)",
+  "Chất ôxi hóa": "Oxidizing Substances",
+  "Chất oxy hóa": "Oxidizing Substances",
+  "Chất oxy hoá": "Oxidizing Substances",
+  "Perôxít hữu cơ": "Organic Peroxides",
+  "Peroxyt hữu cơ": "Organic Peroxides",
+  "Chất độc": "Toxic Substances",
+  "Chất ăn mòn": "Corrosive Substances",
+  "Khí chịu áp suất": "Pressurized Gases",
+  "Chất lỏng dễ cháy và chất nổ lỏng khử nhạy": "Flammable Liquids & Desensitized Liquid Explosives",
+  "Tương thích": "Compatible",
+  "Cách ly tối thiểu 3 mét": "Segregate min. 3 meters",
+  "Cách ly tối thiểu 5 mét & bảo quản khu riêng": "Segregate min. 5 meters & separate zone",
+  "Bảo quản trong tủ hoặc kho chứa riêng biệt": "Store in separate cabinet or room",
+  "Áp dụng khoảng cách cách ly tối thiểu": "Apply minimum segregation distance",
+  "🟢 ĐƯỢC XẾP CHUNG:": "🟢 SAFE TO STORE TOGETHER:",
+  "⚪ CÁCH LY TỐI THIỂU (KHAY RIÊNG):": "⚪ MINIMUM SEGREGATION (SEPARATE TRAY):",
+  "⬛ CÁCH LY TỐI THIỂU 3 MÉT:": "⬛ SEGREGATE MINIMUM 3 METERS:",
+  "🟨 TỦ HOẶC KHO CHỨA RIÊNG BIỆT:": "🟨 SEPARATE CABINET OR ROOM:",
+  "🟥 CẤM XẾP CHUNG — CÁCH LY ≥ 5M & KHU RIÊNG:": "🟥 DO NOT MIX — SEGREGATE ≥ 5M & SEPARATE ZONE:",
+  "⚠️ XEM XÉT THEO TỪNG MSDS CỤ THỂ (*):": "⚠️ REVIEW SPECIFIC MSDS (*):",
+  "Khi lưu trữ ": "When storing ",
+  " cùng ": " with ",
+  "Cần kiểm tra trực tiếp mục 7 & 10 trên MSDS của từng chất": "Check Sections 7 & 10 of each substance's MSDS directly"
+};
+
+const PLACEHOLDER_VI_TO_EN = {
+  "Tìm nhanh Mã FC (VD: DM01, GL41), Tên hóa chất, Số CAS, NCC...": "Quick search FC Code (e.g. DM01, GL41), Chemical Name, CAS No., Supplier...",
+  "Định vị nhanh mã FC hoặc tên trên sơ đồ...": "Quick locate FC code or chemical name on 2D map...",
+  "VD: CH99": "e.g. CH99",
+  "VD: Dung môi tẩy rửa Cyclohexanone 190KG/THÙNG...": "e.g. Cleaning Solvent Cyclohexanone 190KG/DRUM...",
+  "VD: BASF, 合力 Heli, Nanpao...": "e.g. BASF, 合力 Heli, Nanpao...",
+  "Nhập tên KH khác...": "Enter other customer...",
+  "VD: Strong oxidizing agents, acids...": "e.g. Strong oxidizing agents, acids...",
+  "Nhập mô tả cảnh báo nguy hiểm từ MSDS...": "Enter hazard statements from MSDS...",
+  "VD: Phin lọc hơi hữu cơ OV, găng Nitrile chống dung môi...": "e.g. Organic vapor OV cartridge, Nitrile solvent gloves...",
+  "Tên thành phần (VD: Acetone)": "Component name (e.g. Acetone)",
+  "Nồng độ (80%)": "Conc. (80%)",
+  "Số CAS (67-64-1)": "CAS No. (67-64-1)"
+};
+
+const PLACEHOLDER_EN_TO_VI = Object.fromEntries(
+  Object.entries(PLACEHOLDER_VI_TO_EN).map(([vi, en]) => [en, vi])
+);
+
+const EN_TO_VI_DICT = Object.fromEntries(
+  Object.entries(VI_TO_EN_DICT).map(([vi, en]) => [en, vi])
+);
+
+const REGEX_VI_TO_EN = [
+  [/Hiển thị (\d+) \/ (\d+) hóa chất/g, "Showing $1 / $2 chemicals"],
+  [/Xóa lọc \((\d+)\)/g, "Reset Filters ($1)"],
+  [/(\d+) mã đang cách ly/g, "$1 items quarantined"],
+  [/(\d+) \/ (\d+) mã/g, "$1 / $2 items"],
+  [/Tổng (\d+) mã/g, "Total $1 items"],
+  [/(\d+) mã hóa chất/g, "$1 chemicals"],
+  [/(\d+) mã/g, "$1 items"],
+  [/Còn (\d+) ngày/g, "$1 days left"],
+  [/Quá hạn (\d+) ngày/g, "Overdue by $1 days"],
+  [/Cập nhật:\s*/g, "Updated: "],
+  [/Hết hạn:\s*/g, "Expires: "],
+  [/Danh sách hóa chất tại khu \((\d+)\):/g, "Chemicals in this zone ($1):"],
+  [/Điều kiện & Lưu ý an toàn:\s*/g, "Safety Conditions & Notes: "],
+  [/Thành phần & Số CAS \((\d+) chất\)/g, "Components & CAS No. ($1 items)"],
+  [/\+(\d+) thành phần khác/g, "+$1 more components"],
+  [/Chọn hóa chất để thả ghim định vị \((\d+) mã\)/g, "Select chemical to pin on map ($1 items)"],
+  [/Kết quả nhanh \((\d+) mã\) — Bấm để mở hồ sơ MSDS/g, "Quick results ($1 items) — Click to open MSDS dossier"],
+  [/1\. Biểu đồ Khối 3D Điểm nóng Rủi ro \((.+)\)/g, "1. 3D Risk Hotspot Stacked Chart ($1)"],
+  [/2\. Hiệu lực MSDS \(3 năm\)/g, "2. MSDS Validity (3-Yr Cycle)"],
+  [/3\. Phân bổ Khách hàng & Bộ phận/g, "3. Customer & Department Allocation"],
+  [/1\. Hồ sơ Định danh & Lưu kho/g, "1. Identification & Storage Profile"],
+  [/2\. Thành phần & Số CAS \((\d+) chất\)/g, "2. Components & CAS No. ($1 items)"],
+  [/3\. Đối chiếu Xếp kho & Mã Liên quan/g, "3. Storage Compatibility & Related Codes"],
+  [/4\. Phân tích Đánh giá Rủi ro Cơ bản \(R = H × E\)/g, "4. Basic Risk Assessment (R = H × E)"],
+  [/4\. Đánh giá Rủi ro Mở rộng SEP \(S × P × E\)/g, "4. Extended SEP Risk Assessment (S × P × E)"],
+  [/5\. Kỹ thuật Lưu trữ, PCCC & Chất thải/g, "5. Storage, Fire Safety & Waste Engineering"],
+  [/6\. PPE Bắt buộc & Kiểm soát Rủi ro/g, "6. Mandatory PPE & Risk Controls"],
+  [/7\. Sơ cứu Y tế & Ứng phó Tràn đổ/g, "7. Medical First Aid & Spill Response"],
+  [/8\. Yêu cầu Tuân thủ Vận hành & Audit \(HSE\)/g, "8. Operational & HSE Audit Compliance"],
+  [/Chỉnh sửa hóa chất \[(.+)\]/g, "Edit Chemical [$1]"],
+  [/✓ Đã chọn (\d+) PPE → Giảm tối đa 2 bậc E/g, "✓ Selected $1 PPE → Max -2 Exposure Levels"],
+  [/✓ Đã chọn (\d+) PPE → Giảm 1 bậc E/g, "✓ Selected $1 PPE → -1 Exposure Level"],
+  [/Chưa chọn PPE \(Không giảm trừ\)/g, "No PPE selected (No reduction)"],
+  [/• (.+) \((\d+) mã\):/g, "• $1 ($2 items):"],
+  [/Quy chuẩn: (.+)/g, "Standard: $1"],
+  // Drawer Header, Risk Matrix & Dynamic Explanations
+  [/Mã FC:\s*(.+)/g, "FC Code: $1"],
+  [/Rủi ro:\s*(\d+)đ \(Rất cao\)/g, "Risk: $1 pts (Critical)"],
+  [/Rủi ro:\s*(\d+)đ \(Cao\)/g, "Risk: $1 pts (High)"],
+  [/Rủi ro:\s*(\d+)đ \(Trung bình\)/g, "Risk: $1 pts (Medium)"],
+  [/Rủi ro:\s*(\d+)đ \(Thấp\)/g, "Risk: $1 pts (Low)"],
+  [/(\d+)đ • Rất cao/g, "$1 pts • Critical"],
+  [/(\d+)đ • Cao/g, "$1 pts • High"],
+  [/(\d+)đ • Trung bình/g, "$1 pts • Medium"],
+  [/(\d+)đ • Thấp/g, "$1 pts • Low"],
+  [/Khu A: Dễ cháy/g, "Zone A: Flammable"],
+  [/Khu B: Độc hại \/ CMR/g, "Zone B: Toxic / CMR"],
+  [/Khu C: Ăn mòn/g, "Zone C: Corrosive"],
+  [/Khu D: Thường/g, "Zone D: General"],
+  [/Khu E: Chờ MSDS/g, "Zone E: Pending MSDS"],
+  [/Trước PPE:/g, "Before PPE:"],
+  [/Nguy hại \(H = (\d+)\/5\):/g, "Hazard (H = $1/5):"],
+  [/Phơi nhiễm nền \(E = (\d+)\/5\):/g, "Baseline Exposure (E = $1/5):"],
+  [/Giảm thiểu PPE \(E = (\d+)\/5\):/g, "PPE Mitigation (E = $1/5):"],
+  [/Xác suất SEP \(P = (\d+)\/5\):/g, "SEP Probability (P = $1/5):"],
+  [/Có đặc tính (.+) \(Mức tối đa 5\/5\)\./g, "Exhibits $1 (Maximum Level 5/5)."],
+  [/Thuộc nhóm (.+) \(Mức 4\/5\)\./g, "Classified under $1 (Level 4/5)."],
+  [/Mức nền cơ sở \(\+2đ\)/g, "Baseline level (+2 pts)"],
+  [/tần suất dùng hằng ngày \(\+1đ\)/g, "daily usage frequency (+1 pt)"],
+  [/thao tác dễ bay hơi\/tiếp xúc trực tiếp \[(.+)\] \(\+1đ\)/g, "volatile/direct contact operation [$1] (+1 pt)"],
+  [/quy cách phuy lớn khó thao tác chiết rót \(\+1đ\)/g, "large drum dispensing handling (+1 pt)"],
+  [/dạng rắn\/sệt ít phát tán hơi \(-1đ\)/g, "solid/paste form with low vapor emission (-1 pt)"],
+  [/Đã trang bị (\d+) trang bị PPE bảo hộ nên giảm (\d+) bậc phơi nhiễm \((.+)\)\./g, "Equipped with $1 PPE items, reducing exposure by $2 level(s) ($3)."],
+  [/Chưa chọn trang bị PPE bảo hộ nên giữ nguyên mức phơi nhiễm (.+)\./g, "No PPE selected; baseline exposure $1 remains unchanged."],
+  [/✅ Cùng phân khu \((.+)\) — Có thể xếp chung khay:/g, "✅ Same Zone ($1) — Compatible for Shared Tray:"],
+  [/Hiện chỉ có duy nhất mã /g, "Currently only code "],
+  [/Tại cửa /g, "At entrance of "]
+];
+
+const REGEX_EN_TO_VI = [
+  [/Showing (\d+) \/ (\d+) chemicals/g, "Hiển thị $1 / $2 hóa chất"],
+  [/Reset Filters \((\d+)\)/g, "Xóa lọc ($1)"],
+  [/(\d+) items quarantined/g, "$1 mã đang cách ly"],
+  [/(\d+) \/ (\d+) items/g, "$1 / $2 mã"],
+  [/Total (\d+) items/g, "Tổng $1 mã"],
+  [/(\d+) chemicals/g, "$1 hóa chất"],
+  [/(\d+) items/g, "$1 mã"],
+  [/(\d+) days left/g, "Còn $1 ngày"],
+  [/Overdue by (\d+) days/g, "Quá hạn $1 ngày"],
+  [/Updated:\s*/g, "Cập nhật: "],
+  [/Expires:\s*/g, "Hết hạn: "],
+  [/Chemicals in this zone \((\d+)\):/g, "Danh sách hóa chất tại khu ($1):"],
+  [/Safety Conditions & Notes:\s*/g, "Điều kiện & Lưu ý an toàn: "],
+  [/Components & CAS No\. \((\d+) items\)/g, "Thành phần & Số CAS ($1 chất)"],
+  [/\+(\d+) more components/g, "+$1 thành phần khác"],
+  [/Select chemical to pin on map \((\d+) items\)/g, "Chọn hóa chất để thả ghim định vị ($1 mã)"],
+  [/Quick results \((\d+) items\) — Click to open MSDS dossier/g, "Kết quả nhanh ($1 mã) — Bấm để mở hồ sơ MSDS"],
+  [/1\. 3D Risk Hotspot Stacked Chart \((.+)\)/g, "1. Biểu đồ Khối 3D Điểm nóng Rủi ro ($1)"],
+  [/2\. MSDS Validity \(3-Yr Cycle\)/g, "2. Hiệu lực MSDS (3 năm)"],
+  [/3\. Customer & Department Allocation/g, "3. Phân bổ Khách hàng & Bộ phận"],
+  [/1\. Identification & Storage Profile/g, "1. Hồ sơ Định danh & Lưu kho"],
+  [/2\. Components & CAS No\. \((\d+) items\)/g, "2. Thành phần & Số CAS ($1 chất)"],
+  [/3\. Storage Compatibility & Related Codes/g, "3. Đối chiếu Xếp kho & Mã Liên quan"],
+  [/4\. Basic Risk Assessment \(R = H × E\)/g, "4. Phân tích Đánh giá Rủi ro Cơ bản (R = H × E)"],
+  [/4\. Extended SEP Risk Assessment \(S × P × E\)/g, "4. Đánh giá Rủi ro Mở rộng SEP (S × P × E)"],
+  [/5\. Storage, Fire Safety & Waste Engineering/g, "5. Kỹ thuật Lưu trữ, PCCC & Chất thải"],
+  [/6\. Mandatory PPE & Risk Controls/g, "6. PPE Bắt buộc & Kiểm soát Rủi ro"],
+  [/7\. Medical First Aid & Spill Response/g, "7. Sơ cứu Y tế & Ứng phó Tràn đổ"],
+  [/8\. Operational & HSE Audit Compliance/g, "8. Yêu cầu Tuân thủ Vận hành & Audit (HSE)"],
+  [/Edit Chemical \[(.+)\]/g, "Chỉnh sửa hóa chất [$1]"],
+  [/✓ Selected (\d+) PPE → Max -2 Exposure Levels/g, "✓ Đã chọn $1 PPE → Giảm tối đa 2 bậc E"],
+  [/✓ Selected (\d+) PPE → -1 Exposure Level/g, "✓ Đã chọn $1 PPE → Giảm 1 bậc E"],
+  [/No PPE selected \(No reduction\)/g, "Chưa chọn PPE (Không giảm trừ)"],
+  [/• (.+) \((\d+) items\):/g, "• $1 ($2 mã):"],
+  [/Standard: (.+)/g, "Quy chuẩn: $1"],
+  [/FC Code:\s*(.+)/g, "Mã FC: $1"],
+  [/Risk:\s*(\d+) pts \((.+)\)/g, "Rủi ro: $1đ ($2)"],
+  [/(\d+) pts • Critical/g, "$1đ • Rất cao"],
+  [/(\d+) pts • High/g, "$1đ • Cao"],
+  [/(\d+) pts • Medium/g, "$1đ • Trung bình"],
+  [/(\d+) pts • Low/g, "$1đ • Thấp"],
+  [/Before PPE:/g, "Trước PPE:"],
+  [/Hazard \(H = (\d+)\/5\):/g, "Nguy hại (H = $1/5):"],
+  [/Baseline Exposure \(E = (\d+)\/5\):/g, "Phơi nhiễm nền (E = $1/5):"],
+  [/PPE Mitigation \(E = (\d+)\/5\):/g, "Giảm thiểu PPE (E = $1/5):"],
+  [/SEP Probability \(P = (\d+)\/5\):/g, "Xác suất SEP (P = $1/5):"],
+  [/✅ Same Zone \((.+)\) — Compatible for Shared Tray:/g, "✅ Cùng phân khu ($1) — Có thể xếp chung khay:"],
+  [/At entrance of /g, "Tại cửa "]
+];
+
+function translateTextValue(rawText, targetLang) {
+  if (!rawText || !rawText.trim()) return rawText;
+  const leading = rawText.match(/^\s*/)[0];
+  const trailing = rawText.match(/\s*$/)[0];
+  let core = rawText.trim().replace(/\s+/g, ' ');
+
+  const exactMap = targetLang === 'en' ? VI_TO_EN_DICT : EN_TO_VI_DICT;
+  if (exactMap[core]) {
+    return leading + exactMap[core] + trailing;
+  }
+
+  const regexList = targetLang === 'en' ? REGEX_VI_TO_EN : REGEX_EN_TO_VI;
+  let replaced = core;
+  for (const [rx, tpl] of regexList) {
+    replaced = replaced.replace(rx, tpl);
+  }
+  return leading + replaced + trailing;
+}
+
+function applyLanguageToDOM(lang) {
+  // 1. Dịch toàn bộ Text Node (bao gồm chữ thường, chữ CSS uppercase, SVG 2D, Dropdown & Modal)
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      const parentTag = node.parentElement?.tagName;
+      if (parentTag === 'SCRIPT' || parentTag === 'STYLE') return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+
+  let n;
+  while ((n = walker.nextNode())) {
+    const updated = translateTextValue(n.nodeValue, lang);
+    if (updated !== n.nodeValue) {
+      n.nodeValue = updated;
+    }
+  }
+
+  // 2. Dịch toàn bộ thuộc tính placeholder trên các ô input & textarea
+  const phMap = lang === 'en' ? PLACEHOLDER_VI_TO_EN : PLACEHOLDER_EN_TO_VI;
+  document.querySelectorAll('[placeholder]').forEach(el => {
+    const curPh = el.getAttribute('placeholder');
+    if (curPh && phMap[curPh]) {
+      el.setAttribute('placeholder', phMap[curPh]);
+    }
+  });
+
+  // 3. Dịch toàn bộ thuộc tính title (tooltip khi rê chuột)
+  document.querySelectorAll('[title]').forEach(el => {
+    const origTitle = el.getAttribute('title');
+    if (origTitle) {
+      const translatedTitle = translateTextValue(origTitle, lang);
+      if (translatedTitle !== origTitle) {
+        el.setAttribute('title', translatedTitle);
+      }
+    }
+  });
+}
+
+function setLanguage(lang) {
+  currentLang = lang;
+  localStorage.setItem('dkl_lang', lang);
+
+  document.getElementById('btnLangVI')?.classList.toggle('active', lang === 'vi');
+  document.getElementById('btnLangEN')?.classList.toggle('active', lang === 'en');
+
+  // Render lại toàn bộ dữ liệu gốc rồi dịch sang ngôn ngữ đích
+  renderAll();
+  renderCompatibilityMatrixTable();
+  populateCompatSelects();
+  syncAllFormSelects();
+  updateLivePpeBadge();
+  if (activeDrawerStt !== null) openDrawer(activeDrawerStt);
+
+  applyLanguageToDOM(lang);
+}
+
+// Bọc các hàm cập nhật động để luôn giữ đúng ngôn ngữ khi thao tác
+const _origRenderAll = renderAll;
+renderAll = function() {
+  _origRenderAll();
+  if (currentLang === 'en') applyLanguageToDOM('en');
+};
+
+const _origOpenDrawer = openDrawer;
+openDrawer = function(stt) {
+  _origOpenDrawer(stt);
+  if (currentLang === 'en') applyLanguageToDOM('en');
+};
+
+const _origSelectMapZone = selectMapZone;
+selectMapZone = function(zId) {
+  _origSelectMapZone(zId);
+  if (currentLang === 'en') applyLanguageToDOM('en');
+};
+
+const _origRenderZones = renderZones;
+renderZones = function() {
+  _origRenderZones();
+  if (currentLang === 'en') applyLanguageToDOM('en');
+};
+
+const _origShowMatrixDetail = showMatrixDetail;
+showMatrixDetail = function(g1, g2, cellEl) {
+  _origShowMatrixDetail(g1, g2, cellEl);
+  if (currentLang === 'en') applyLanguageToDOM('en');
+};
+
+const _origCheckCompatibility = checkCompatibility;
+checkCompatibility = function() {
+  _origCheckCompatibility();
+  if (currentLang === 'en') applyLanguageToDOM('en');
+};
+
+const _origOpenAddModal = openAddModal;
+openAddModal = function() {
+  _origOpenAddModal();
+  if (currentLang === 'en') applyLanguageToDOM('en');
+};
+
+const _origOpenEditModal = openEditModal;
+openEditModal = function(stt) {
+  _origOpenEditModal(stt);
+  if (currentLang === 'en') applyLanguageToDOM('en');
+};
+
+const _origOpenCompatChartModal = openCompatChartModal;
+openCompatChartModal = function() {
+  _origOpenCompatChartModal();
+  if (currentLang === 'en') applyLanguageToDOM('en');
+};
+
+const _origInspectStdCell = inspectStdCell;
+inspectStdCell = function(rowIdx, colIdx) {
+  _origInspectStdCell(rowIdx, colIdx);
+  if (currentLang === 'en') applyLanguageToDOM('en');
+};
+
+const _origOpenGhsLegendModal = openGhsLegendModal;
+openGhsLegendModal = function() {
+  _origOpenGhsLegendModal();
+  if (currentLang === 'en') applyLanguageToDOM('en');
+};
+
+const _origOpenHazardGroupsModal = openHazardGroupsModal;
+openHazardGroupsModal = function() {
+  _origOpenHazardGroupsModal();
+  if (currentLang === 'en') applyLanguageToDOM('en');
+};
+
+const _origOpenChemRisksModal = openChemRisksModal;
+openChemRisksModal = function() {
+  _origOpenChemRisksModal();
+  if (currentLang === 'en') applyLanguageToDOM('en');
+};
+
+const _origOpenDrumDisposalModal = openDrumDisposalModal;
+openDrumDisposalModal = function() {
+  _origOpenDrumDisposalModal();
+  if (currentLang === 'en') applyLanguageToDOM('en');
+};
+const _origSyncAllFormSelects = syncAllFormSelects;
+syncAllFormSelects = function() {
+  _origSyncAllFormSelects();
+  if (currentLang === 'en') applyLanguageToDOM('en');
+};
+
+const _origUpdateLivePpeBadge = updateLivePpeBadge;
+updateLivePpeBadge = function() {
+  _origUpdateLivePpeBadge();
+  if (currentLang === 'en') applyLanguageToDOM('en');
+};
+
+const _origAddComponentFormRow = addComponentFormRow;
+addComponentFormRow = function(nameVal = '', concVal = '', casVal = '', hazardCode = 'NO') {
+  _origAddComponentFormRow(nameVal, concVal, casVal, hazardCode);
+  if (currentLang === 'en') applyLanguageToDOM('en');
+};
+
 setRiskMode(riskMode);
 renderCompatibilityMatrixTable();
 populateCompatSelects();
+if (currentLang === 'en') {
+  setLanguage('en');
+}
 </script>
 </body>
 </html>
