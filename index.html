@@ -3708,58 +3708,70 @@
         background: #ffffff !important;
       }
 
-      /* LƯỚI ĐƯỜNG BẾ 12 TEM GHS (3 CỘT x 4 HÀNG • 80.0mm x 50.0mm / TEM) */
-      .ghs-diecut-sheet {
-        width: 240mm;
-        height: 200mm;
-        margin: 0 auto;
-        display: grid;
-        grid-template-columns: repeat(3, 80mm);
-        grid-template-rows: repeat(4, 50mm);
-        border-top: 1px dashed #334155;
-        border-left: 1px dashed #334155;
-        box-sizing: border-box;
-        page-break-inside: avoid;
-        break-inside: avoid;
-      }
-      .ghs-diecut-cell {
-        width: 80mm;
-        height: 50mm;
-        border-right: 1px dashed #334155;
-        border-bottom: 1px dashed #334155;
-        padding: 1.2mm;
-        box-sizing: border-box;
-        background: #ffffff;
-        font-family: 'Inter', sans-serif;
-      }
+     /* LƯỚI ĐƯỜNG BẾ 9 TEM GHS (3 CỘT x 3 HÀNG • 86.0mm x 63.0mm / TEM) */
+    .ghs-diecut-sheet {
+      width: 258mm;
+      height: 189mm;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 86mm);
+      grid-template-rows: repeat(3, 63mm);
+      border-top: 1px dashed #334155;
+      border-left: 1px dashed #334155;
+      box-sizing: border-box;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .ghs-diecut-cell {
+      width: 86mm;
+      height: 63mm;
+      border-right: 1px dashed #334155;
+      border-bottom: 1px dashed #334155;
+      padding: 1.4mm;
+      box-sizing: border-box;
+      background: #ffffff;
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+    }
+    .ghs-std9-scaler {
+      width: 74.28mm;
+      height: 53.75mm;
+      transform: scale(1.12);
+      transform-origin: top left;
+    }
 
-      /* LƯỚI ĐƯỜNG BẾ 2 TEM GHS KHỔ A5 NGANG TRÊN TỜ A4 DỌC (194.0mm x 136.0mm / TEM) */
-      .ghs-diecut-sheet-a5 {
-        width: 194mm;
-        height: 272mm;
-        margin: 0 auto;
-        display: grid;
-        grid-template-columns: 194mm;
-        grid-template-rows: repeat(2, 136mm);
-        border-top: 1.2px dashed #334155;
-        border-left: 1.2px dashed #334155;
-        box-sizing: border-box;
-        page-break-inside: avoid;
-        break-inside: avoid;
-      }
-      .ghs-diecut-cell-a5 {
-        width: 194mm;
-        height: 136mm;
-        border-right: 1.2px dashed #334155;
-        border-bottom: 1.2px dashed #334155;
-        padding: 2.5mm;
-        box-sizing: border-box;
-        background: #ffffff;
-        font-family: 'Inter', sans-serif;
-        overflow: hidden;
-      }
-      /* Phóng đại đồng tỷ lệ khung tem chuẩn lên vừa khít 189x131mm (khổ A5 nằm ngang) */
-      .ghs-a5-scaler {
+    /* LƯỚI ĐƯỜNG BẾ 2 TEM GHS KHỔ A5 NGANG TRÊN TỜ A4 DỌC (194.0mm x 136.0mm / TEM) */
+    .ghs-diecut-sheet-a5 {
+      width: 194mm;
+      height: 272mm;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 194mm;
+      grid-template-rows: repeat(2, 136mm);
+      border: none;
+      box-sizing: border-box;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .ghs-diecut-sheet-a5 + .ghs-diecut-sheet-a5 {
+      page-break-before: always;
+      break-before: page;
+    }
+    .ghs-diecut-cell-a5 {
+      width: 194mm;
+      height: 136mm;
+      border: none;
+      padding: 2.5mm;
+      box-sizing: border-box;
+      background: #ffffff;
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+    }
+    .ghs-diecut-cell-a5:first-child {
+      border-bottom: 1.3px dashed #334155;
+    }
+    /* Phóng đại đồng tỷ lệ khung tem chuẩn lên vừa khít 189x131mm (khổ A5 nằm ngang) */
+    .ghs-a5-scaler {
         width: 80.42mm;
         height: 55.74mm;
         transform: scale(2.35);
@@ -4494,9 +4506,9 @@
 
             <div class="filter-select-wrap" id="wrap-msdsFilter" data-icon="calendar-clock">
               <select id="msdsFilter" onchange="renderAll()">
-                <option value="ALL">Tất cả Hạn MSDS (3 năm)</option>
+                <option value="ALL">Tất cả Hạn MSDS (1–5 năm)</option>
                 <option value="ALERT" data-dot="#ea580c">Cần gia hạn (Sắp/Đã hết hạn)</option>
-                <option value="EXPIRED" data-dot="#dc2626">Đã quá hạn 3 năm</option>
+                <option value="EXPIRED" data-dot="#dc2626">Đã quá hạn MSDS</option>
                 <option value="DUE_SOON" data-dot="#d97706">Sắp hết hạn (≤ 90 ngày)</option>
                 <option value="VALID" data-dot="#059669">Còn hiệu lực (&gt; 90 ngày)</option>
               </select>
@@ -4549,7 +4561,7 @@
                 <th>Khu lưu trữ đề xuất</th>
                 <th>Hình thoi & Nhãn GHS</th>
                 <th id="thRiskHeader">Đánh giá Rủi ro (H×E)</th>
-                <th>Hạn MSDS (3 năm)</th>
+                <th>Hạn MSDS (1–5 năm)</th>
                 <th>Thành phần chính & Số CAS</th>
                 <th>Quy cách / Vị trí / NCC</th>
                 <th style="text-align:center; width:162px;">Thao tác</th>
@@ -4998,29 +5010,63 @@
             <span>In tem GHS</span>
             <i data-lucide="chevron-down" style="width:13px; height:13px; margin-left:1px;"></i>
           </button>
-          <div class="print-ghs-menu" id="printGhsMenu">
-            <div style="padding:4px 9px 6px; font-size:0.68rem; font-weight:800; text-transform:uppercase; color:#64748b; border-bottom:1px dashed #e2e8f0; letter-spacing:0.03em;">
-              Chọn định dạng khổ giấy in tem
-            </div>
-            <button type="button" class="print-ghs-opt" id="optPrintA5">
+
+          <div class="print-ghs-menu" id="printGhsMenu" style="width:335px;">
+          <div style="padding:4px 9px 6px; font-size:0.68rem; font-weight:800; text-transform:uppercase; color:#64748b; border-bottom:1px dashed #e2e8f0; letter-spacing:0.03em;">
+            Chọn định dạng khổ giấy in tem
+          </div>
+
+          <!-- 1. KHỔ A5 NGANG (2 TEM TRÊN / DƯỚI • A4 DỌC) + 3 CHẾ ĐỘ IN -->
+          <div style="border:1px solid #bfdbfe; background:#f8fafc; border-radius:9px; padding:7px 8px;">
+            <div style="display:flex; align-items:flex-start; gap:9px; margin-bottom:7px;">
               <span class="print-ghs-opt-icon" style="background:#dbeafe; color:#1d4ed8;">
                 <i data-lucide="rows-2" style="width:17px; height:17px;"></i>
               </span>
               <div>
-                <div style="font-size:0.81rem; font-weight:800; color:#0f172a;">1. Khổ A5 ngang (2 tem trên/dưới • A4 dọc)</div>
-                <div style="font-size:0.71rem; color:#475569; margin-top:2px; line-height:1.35;">Kích thước lớn <b>196 × 138 mm</b>/tem xếp dọc 2 tầng. Chữ to rõ nét dán phuy lớn (Drum), kệ kho.</div>
+                <div style="font-size:0.8rem; font-weight:800; color:#0f172a;">1. Khổ A5 ngang (2 tem trên/dưới • A4 dọc)</div>
+                <div style="font-size:0.7rem; color:#475569; margin-top:1px; line-height:1.3;">Kích thước lớn <b>194 × 136 mm</b>/tem. Chọn chế độ bên dưới:</div>
               </div>
-            </button>
-            <button type="button" class="print-ghs-opt" id="optPrintStd">
-              <span class="print-ghs-opt-icon" style="background:#ecfdf5; color:#059669;">
-                <i data-lucide="layout-grid" style="width:17px; height:17px;"></i>
-              </span>
-              <div>
-                <div style="font-size:0.81rem; font-weight:800; color:#0f172a;">2. Khổ tiêu chuẩn (12 tem / tờ A4)</div>
-                <div style="font-size:0.71rem; color:#475569; margin-top:2px; line-height:1.35;">Kích thước <b>80 × 50 mm</b>/tem (3×4). Dán can chiết, chai lọ & hộp nhỏ.</div>
-              </div>
-            </button>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:4px; padding-left:4px;">
+              <button type="button" class="print-ghs-opt" id="optPrintA5Current" style="padding:6px 8px; border-color:#e2e8f0;">
+                <i data-lucide="file-check" style="width:14px; height:14px; color:#2563eb; flex-shrink:0; margin-top:1px;"></i>
+                <div>
+                  <div style="font-size:0.76rem; font-weight:700; color:#0f172a;">In trang hiện tại (2 tem giống nhau)</div>
+                  <div style="font-size:0.67rem; color:#64748b;">In đúng hóa chất đang xem (trên & dưới).</div>
+                </div>
+              </button>
+
+              <button type="button" class="print-ghs-opt" id="optPrintA5Pair" style="padding:6px 8px; border-color:#e2e8f0;">
+                <i data-lucide="file-plus-2" style="width:14px; height:14px; color:#7c3aed; flex-shrink:0; margin-top:1px;"></i>
+                <div>
+                  <div style="font-size:0.76rem; font-weight:700; color:#0f172a;">Thêm hóa chất in cùng (Tem A + Tem B)</div>
+                  <div style="font-size:0.67rem; color:#64748b;">Ghép thêm 1 hóa chất khác in chung 1 tờ A4.</div>
+                </div>
+              </button>
+
+              <button type="button" class="print-ghs-opt" id="optPrintA5All" style="padding:6px 8px; border-color:#e2e8f0;">
+                <i data-lucide="files" style="width:14px; height:14px; color:#059669; flex-shrink:0; margin-top:1px;"></i>
+                <div>
+                  <div style="font-size:0.76rem; font-weight:700; color:#0f172a;">In tất cả hóa chất trong danh sách</div>
+                  <div style="font-size:0.67rem; color:#64748b;">Tự động xếp cặp 2 tem/trang cho toàn bộ kho.</div>
+                </div>
+              </button>
+            </div>
           </div>
+
+          <!-- 2. KHỔ TIÊU CHUẨN (9 TEM / TỜ A4 NGANG) -->
+          <button type="button" class="print-ghs-opt" id="optPrintStd" style="border-color:#e2e8f0;">
+            <span class="print-ghs-opt-icon" style="background:#ecfdf5; color:#059669;">
+              <i data-lucide="layout-grid" style="width:17px; height:17px;"></i>
+            </span>
+            <div>
+              <div style="font-size:0.8rem; font-weight:800; color:#0f172a;">2. Khổ tiêu chuẩn (9 tem / tờ A4)</div>
+              <div style="font-size:0.7rem; color:#475569; margin-top:2px; line-height:1.35;">Kích thước lớn <b>86 × 63 mm</b>/tem (lưới 3×3). Chữ phóng to dễ đọc, dán can chiết & thùng vừa.</div>
+            </div>
+          </button>
+        </div>
+
         </div>
         <button class="close-icon-btn" onclick="closeDrawer()" title="Đóng (ESC)" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.3);">&times;</button>
       </div>
@@ -5123,16 +5169,25 @@
                 </div>
 
                 <div class="form-field">
-                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
-                    <label style="margin-bottom:0;">Ngày cập nhật MSDS (3 năm)</label>
-                    <label class="msds-none-pill" title="Tích chọn nếu chưa có hoặc không tìm thấy MSDS">
-                      <input type="checkbox" id="fMsdsNone" onchange="toggleMsdsNone(this.checked)" style="accent-color:#d97706; cursor:pointer; width:auto;" />
-                      <span>None</span>
-                    </label>
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:5px; margin-bottom:5px; flex-wrap:wrap;">
+                    <label style="margin-bottom:0; white-space:nowrap;">Ngày cập nhật MSDS</label>
+                    <div style="display:flex; align-items:center; gap:4px; margin-left:auto;">
+                      <div id="msdsCycleSelector" style="display:inline-flex; align-items:center; gap:2px; background:#eff6ff; border:1px solid #bfdbfe; padding:1.5px; border-radius:7px;" title="Chọn chu kỳ hiệu lực MSDS (1 đến 5 năm)">
+                        <label style="margin:0; cursor:pointer; font-size:0.68rem; font-weight:800; padding:1.5px 5px; border-radius:5px; color:#1d4ed8;" class="msds-yr-pill"><input type="radio" name="formMsdsYears" value="1" style="display:none;" onchange="syncMsdsYearPills()">1Y</label>
+                        <label style="margin:0; cursor:pointer; font-size:0.68rem; font-weight:800; padding:1.5px 5px; border-radius:5px; color:#1d4ed8;" class="msds-yr-pill"><input type="radio" name="formMsdsYears" value="2" style="display:none;" onchange="syncMsdsYearPills()">2Y</label>
+                        <label style="margin:0; cursor:pointer; font-size:0.68rem; font-weight:800; padding:1.5px 5px; border-radius:5px; color:#1d4ed8;" class="msds-yr-pill"><input type="radio" name="formMsdsYears" value="3" checked style="display:none;" onchange="syncMsdsYearPills()">3Y</label>
+                        <label style="margin:0; cursor:pointer; font-size:0.68rem; font-weight:800; padding:1.5px 5px; border-radius:5px; color:#1d4ed8;" class="msds-yr-pill"><input type="radio" name="formMsdsYears" value="4" style="display:none;" onchange="syncMsdsYearPills()">4Y</label>
+                        <label style="margin:0; cursor:pointer; font-size:0.68rem; font-weight:800; padding:1.5px 5px; border-radius:5px; color:#1d4ed8;" class="msds-yr-pill"><input type="radio" name="formMsdsYears" value="5" style="display:none;" onchange="syncMsdsYearPills()">5Y</label>
+                      </div>
+                      <label class="msds-none-pill" title="Tích chọn nếu chưa có hoặc không tìm thấy MSDS">
+                        <input type="checkbox" id="fMsdsNone" onchange="toggleMsdsNone(this.checked)" style="accent-color:#d97706; cursor:pointer; width:auto;" />
+                        <span>None</span>
+                      </label>
+                    </div>
                   </div>
                   <div class="f-input-wrap">
                     <span class="f-input-icon"><i data-lucide="calendar-days"></i></span>
-                    <input type="date" id="fMsdsDate" onchange="if(this.value) document.getElementById('fMsdsNone').checked=false;" />
+                    <input type="date" id="fMsdsDate" onchange="if(this.value) { document.getElementById('fMsdsNone').checked=false; toggleMsdsNone(false); }" />
                   </div>
                 </div>
 
@@ -6221,6 +6276,37 @@
   </div>
 </div>
 
+<!-- MODAL CHỌN THÊM HÓA CHẤT IN GHÉP CẶP KHỔ A5 (TEM A TRÊN + TEM B DƯỚI) -->
+<div class="modal-backdrop" id="ghsPairPickerModal" onclick="if(event.target.id==='ghsPairPickerModal') closeModal('ghsPairPickerModal')" style="z-index:1100;">
+  <div class="modal-box" style="max-width: 580px; padding: 0; overflow: hidden; border-radius: 15px;">
+    <div class="chem-modal-header" style="padding: 13px 20px;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div style="width:34px; height:34px; border-radius:9px; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.3); display:flex; align-items:center; justify-content:center; color:#fff; flex-shrink:0;">
+          <i data-lucide="file-plus-2" style="width:18px; height:18px;"></i>
+        </div>
+        <div>
+          <h2 style="font-size:0.98rem;">Chọn Hóa Chất In Cùng (Khổ A5 • 2 Tem / A4)</h2>
+          <p style="font-size:0.74rem;">Tem trên: <strong id="pairTopChemName" style="color:#fde047;"></strong> • Chọn Tem dưới:</p>
+        </div>
+      </div>
+      <button type="button" class="close-icon-btn" onclick="closeModal('ghsPairPickerModal')" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.3);">&times;</button>
+    </div>
+
+    <div style="padding: 14px 18px; background:#f8fafc; display:flex; flex-direction:column; gap:10px;">
+      <div class="f-input-wrap">
+        <span class="f-input-icon"><i data-lucide="search"></i></span>
+        <input type="text" id="ghsPairSearchInput" placeholder="Gõ Mã FC hoặc Tên hóa chất B để tìm nhanh..." oninput="renderGhsPairPickerList()" style="width:100%; height:38px; border-radius:9px; border:1.5px solid #cbd5e1; background:#fff;" />
+      </div>
+      <div id="ghsPairPickerList" style="max-height: 310px; overflow-y: auto; display:flex; flex-direction:column; gap:6px; padding-right:2px;"></div>
+    </div>
+
+    <div class="chem-modal-footer" style="padding: 10px 18px;">
+      <span style="font-size:0.73rem; color:var(--muted);">Nhấp vào hóa chất bên dưới để xuất bản in 2 tem ngay.</span>
+      <button type="button" class="btn-modal-cancel" onclick="closeModal('ghsPairPickerModal')">Hủy bỏ</button>
+    </div>
+  </div>
+</div>
+
 <!-- HIDDEN PRINT AREA FOR GHS SECONDARY LABEL -->
 <div id="printLabelArea" style="display:none;"></div>
 
@@ -6394,8 +6480,9 @@ function getMsdsStatus(c) {
   if (parts.length !== 3 || isNaN(parts[0])) {
     return { code: 'UNKNOWN', label: c.msdsDate, expiryStr: '-', daysLeft: null, cls: 'msds-due', icon: 'help-circle' };
   }
+  const cycleYears = Math.min(5, Math.max(1, parseInt(c.msdsYears) || 3));
   const issueDate = new Date(parts[0], parts[1] - 1, parts[2]);
-  const expiryDate = new Date(parts[0] + 3, parts[1] - 1, parts[2]);
+  const expiryDate = new Date(parts[0] + cycleYears, parts[1] - 1, parts[2]);
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
@@ -7041,8 +7128,11 @@ function renderTable() {
           <div style="font-size:0.71rem; color:var(--muted); margin-top:3px;">${formulaSub} ${risk.rawScore > risk.score ? `<span style="color:#059669;">(PPE -${risk.rawScore - risk.score}đ)</span>` : ''}</div>
         </td>
         <td style="white-space:nowrap;">
-          <div class="msds-pill ${msdsInfo.cls}" title="Ngày cập nhật MSDS: ${esc(c.msdsDate || 'N/A')} | Hết hạn sau 3 năm: ${msdsInfo.expiryStr}">
-            <i data-lucide="${msdsInfo.icon}" style="width:13px; height:13px;"></i> ${msdsInfo.label}
+          <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
+            <div class="msds-pill ${msdsInfo.cls}" title="Ngày cập nhật MSDS: ${esc(c.msdsDate || 'N/A')} | Hết hạn sau ${c.msdsYears || 3} năm: ${msdsInfo.expiryStr}">
+              <i data-lucide="${msdsInfo.icon}" style="width:13px; height:13px;"></i> ${msdsInfo.label}
+            </div>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:0.68rem; font-weight:800; padding:2px 5px; border-radius:5px; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe;">${c.msdsYears || 3}Y</span>
           </div>
           <div style="font-size:0.71rem; color:var(--muted); margin-top:3px;">Cập nhật: <span class="mono">${esc(c.msdsDate || 'N/A')}</span></div>
           <div style="font-size:0.71rem; color:var(--muted);">Hết hạn: <span class="mono">${msdsInfo.expiryStr}</span></div>
@@ -8442,13 +8532,21 @@ function openDrawer(stt) {
   lucide.createIcons();
   document.getElementById('btnDrawerEdit').onclick = () => openEditModal(stt);
   document.getElementById('printGhsMenu')?.classList.remove('open');
-  document.getElementById('optPrintA5').onclick = () => {
+  document.getElementById('optPrintA5Current').onclick = () => {
     document.getElementById('printGhsMenu')?.classList.remove('open');
-    printGhsSecondaryLabel(stt, 'A5_2');
+    printGhsSecondaryLabel(stt, 'A5_CURRENT');
+  };
+  document.getElementById('optPrintA5Pair').onclick = () => {
+    document.getElementById('printGhsMenu')?.classList.remove('open');
+    openGhsPairPickerModal(stt);
+  };
+  document.getElementById('optPrintA5All').onclick = () => {
+    document.getElementById('printGhsMenu')?.classList.remove('open');
+    printGhsSecondaryLabel(stt, 'A5_ALL');
   };
   document.getElementById('optPrintStd').onclick = () => {
     document.getElementById('printGhsMenu')?.classList.remove('open');
-    printGhsSecondaryLabel(stt, 'STD_12');
+    printGhsSecondaryLabel(stt, 'STD_9');
   };
   const z = classifyZone(c);
   const msdsInfo = getMsdsStatus(c);
@@ -8599,7 +8697,7 @@ function openDrawer(stt) {
 
           <div class="detail-grid" style="margin-bottom:0;">
             <div class="detail-cell"><strong>Quy cách & Dạng tồn tại</strong><span class="qty-badge">${esc(c.quantity || '1 can')}</span> • ${esc(c.appearance)}</div>
-            <div class="detail-cell"><strong>Hiệu lực MSDS (Chu kỳ 3 năm)</strong>Cập nhật: <b>${esc(c.msdsDate || 'N/A')}</b><br>Hết hạn: <b style="color:${msdsInfo.cls === 'msds-expired' ? '#dc2626' : '#059669'};">${msdsInfo.expiryStr}</b></div>
+            <div class="detail-cell"><strong>Hiệu lực MSDS (Chu kỳ ${c.msdsYears || 3} năm)</strong>Cập nhật: <b>${esc(c.msdsDate || 'N/A')}</b><br>Hết hạn: <b style="color:${msdsInfo.cls === 'msds-expired' ? '#dc2626' : '#059669'};">${msdsInfo.expiryStr}</b></div>
             <div class="detail-cell"><strong>Vị trí kho lưu trữ</strong>${esc(c.location)}</div>
             <div class="detail-cell"><strong>Nhà cung cấp (Supplier)</strong><b>${esc(c.supplier || 'N/A')}</b></div>
             <div class="detail-cell"><strong>Sử dụng (Using)</strong><b>${esc(c.usage || 'N/A')}</b></div>
@@ -8901,11 +8999,68 @@ function setPrintPageOrientation(orientation = 'landscape') {
     : '@page { size: A4 landscape !important; margin: 5mm 8mm !important; }';
 }
 
-function printGhsSecondaryLabel(stt, layoutMode = 'STD_12') {
-  const c = chemicals.find(x => x.stt === stt);
-  if (!c) return;
+let ghsPairPrimaryStt = null;
+
+function openGhsPairPickerModal(primaryStt) {
+  const primaryChem = chemicals.find(x => x.stt === primaryStt);
+  if (!primaryChem) return;
+  if (chemicals.length < 2) {
+    alert('Kho hiện chỉ có 1 hóa chất, cần tối thiểu 2 hóa chất để chọn in ghép cặp!');
+    return;
+  }
+  ghsPairPrimaryStt = primaryStt;
+  const titleEl = document.getElementById('pairTopChemName');
+  if (titleEl) titleEl.textContent = `[${primaryChem.fc}] ${primaryChem.name}`;
+  const searchEl = document.getElementById('ghsPairSearchInput');
+  if (searchEl) searchEl.value = '';
+  renderGhsPairPickerList();
+  document.getElementById('ghsPairPickerModal').classList.add('open');
+  lucide.createIcons();
+  setTimeout(() => searchEl?.focus(), 80);
+}
+
+function renderGhsPairPickerList() {
+  const listEl = document.getElementById('ghsPairPickerList');
+  if (!listEl) return;
+  const q = (document.getElementById('ghsPairSearchInput')?.value || '').toLowerCase().trim();
+  const candidates = chemicals.filter(x => {
+    if (x.stt === ghsPairPrimaryStt) return false;
+    if (!q) return true;
+    return `${x.fc} ${x.name} ${x.supplier || ''}`.toLowerCase().includes(q);
+  });
+
+  if (!candidates.length) {
+    listEl.innerHTML = `<div style="padding:20px; text-align:center; font-size:0.8rem; color:var(--muted); background:#fff; border-radius:9px; border:1px dashed var(--border);">Không tìm thấy hóa chất phù hợp để ghép cặp.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = candidates.map(item => {
+    const z = classifyZone(item);
+    return `
+      <div class="insp-chem-card" onclick="selectGhsPairAndPrint(${item.stt})">
+        <div class="insp-chem-main">
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span class="fc-pill" style="font-size:0.72rem; padding:1px 6px;">${esc(item.fc)}</span>
+            <span class="zone-chip" style="background:${z.bg}; color:${z.color}; border:1px solid ${z.border}; font-size:0.68rem; padding:1px 6px;">${z.short}</span>
+          </div>
+          <div class="insp-chem-title" style="margin-top:3px;">${esc(item.name)}</div>
+        </div>
+        <span class="btn btn-primary btn-sm" style="padding:4px 10px; font-size:0.73rem; flex-shrink:0;">
+          <i data-lucide="printer" style="width:12px; height:12px;"></i> In cùng
+        </span>
+      </div>
+    `;
+  }).join('');
+  lucide.createIcons();
+}
+
+function selectGhsPairAndPrint(partnerStt) {
+  closeModal('ghsPairPickerModal');
+  printGhsSecondaryLabel(ghsPairPrimaryStt, 'A5_PAIR', partnerStt);
+}
+
+function buildGhsInnerCardHtml(c) {
   const z = classifyZone(c);
-  const msdsInfo = getMsdsStatus(c);
   const rk = calculateRisk(c);
   const pictoKeys = getPictogramKeysForChem(c);
   const ppeItems = getPpeItemsForChem(c);
@@ -8914,7 +9069,6 @@ function printGhsSecondaryLabel(stt, layoutMode = 'STD_12') {
   const isCorrosive = c.ghs.includes('7. Ăn mòn');
   const isToxicOrCmr = c.ghs.includes('3. Nguy cơ sức khỏe') || c.ghs.includes('4. Độc hại (Toxic)') || c.cmr_health === 'Đúng' || c.cmr_only === 'Đúng';
 
-  // Từ tín hiệu chuẩn GHS (DANGER / WARNING / SAFE)
   const signalText = (isFlammable || isCorrosive || isToxicOrCmr) ? 'DANGER' : (c.ghs.length ? 'WARNING' : 'TIÊU CHUẨN');
   const signalStyle = signalText === 'DANGER'
     ? 'background:#dc2626 !important; color:#ffffff !important;'
@@ -8922,27 +9076,41 @@ function printGhsSecondaryLabel(stt, layoutMode = 'STD_12') {
       ? 'background:#f59e0b !important; color:#0f172a !important;'
       : 'background:#10b981 !important; color:#ffffff !important;');
 
-  // Bộ Icon SVG nội tuyến sắc nét cho các tiêu đề mục (không dùng nền)
   const ICONS_SVG = {
     comp: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 9h4"/><path d="M10 3v6L5 19a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 19L14 9V3"/></svg>`,
     warn: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>`,
-    incompat: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>`,
     aid: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 7v6"/><path d="M9 10h6"/></svg>`,
     fire: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`
   };
 
-  // 1. Thành phần hóa học đầy đủ (kèm nồng độ % & số CAS)
-  const fullCompList = c.components
+  const compParsedArr = c.components
     .map(x => {
       const nm = (x.name || '').trim();
-      if (!nm || nm === 'Chưa rõ' || nm === 'N/A') return '';
-      const casPart = (x.cas && x.cas !== '-' && x.cas !== 'N/A') ? ` [CAS: ${x.cas.split(',')[0].trim()}]` : '';
-      return `${nm}${x.conc ? ` (${x.conc})` : ''}${casPart}`;
+      if (!nm || nm === 'Chưa rõ' || nm === 'N/A') return null;
+      const conc = (x.conc && x.conc.trim() && x.conc.trim() !== '-') ? x.conc.trim() : '';
+      const cas = (x.cas && x.cas.trim() && x.cas.trim() !== '-' && x.cas.trim().toUpperCase() !== 'N/A')
+        ? x.cas.split(',')[0].trim()
+        : '';
+      return { nm, conc, cas };
     })
-    .filter(Boolean)
+    .filter(Boolean);
+
+  const fullCompList = compParsedArr
+    .map(item => `${item.nm}${item.conc ? ` (${item.conc})` : ''}${item.cas ? ` [CAS: ${item.cas}]` : ''}`)
     .join(', ') || 'Theo phiếu MSDS đính kèm';
 
-  // 2. Nội dung Cảnh báo, Sơ cứu 4 đường & Quy trình xử lý sự cố tràn đổ / cháy nổ
+  const compRowsHtml = compParsedArr.length
+    ? compParsedArr.map(item => {
+        const concHtml = item.conc
+          ? ` <span style="color:#475569; font-weight:500;">(${esc(item.conc)})</span>`
+          : '';
+        const casHtml = item.cas
+          ? ` <span style="display:inline-block; font-family:'JetBrains Mono', monospace; font-size:0.88em; font-weight:700; color:#0f172a; background:#f1f5f9 !important; border:0.6px solid #94a3b8; border-radius:2px; padding:0 2.5px; line-height:1.15;">CAS: ${esc(item.cas)}</span>`
+          : '';
+        return `<div>. ${esc(item.nm)}${concHtml}${casHtml}</div>`;
+      }).join('')
+    : `<div>. Theo phiếu MSDS đính kèm</div>`;
+
   const hazardText = (c.hazard || 'Tuân thủ quy định an toàn kho & trang bị PPE tiêu chuẩn.').trim();
 
   const faInhalation = (isToxicOrCmr || isFlammable)
@@ -8962,12 +9130,10 @@ function printGhsSecondaryLabel(stt, layoutMode = 'STD_12') {
     ? rk.emergencySteps.join(' ')
     : 'Cô lập khu vực, dùng Spill Kit/cát khô thấm hút, thu gom vào thùng chất thải theo quy định.';
 
-  // Tự động điều chỉnh cỡ chữ cột trái theo tổng độ dài thực tế
   const firstAidPlainLen = faInhalation.length + faSkin.length + faEye.length + faIngestion.length + 55;
   const totalBodyChars = fullCompList.length + hazardText.length + firstAidPlainLen + emergencyProcText.length;
   const bodyFontSize = totalBodyChars > 520 ? '3.35pt' : (totalBodyChars > 400 ? '3.6pt' : (totalBodyChars > 300 ? '3.85pt' : '4.1pt'));
 
-  // 3. Hình thoi nguy hại GHS (Cột phải - Ngăn trên: tự căn giữa cân đối, không cắt đỉnh)
   const ghsCount = Math.min(pictoKeys.length, 4);
   const ghsSize = ghsCount === 1 ? '9.5mm' : (ghsCount === 2 ? '8.2mm' : '5.2mm');
   const ghsWrapStyle = ghsCount >= 3
@@ -8981,7 +9147,6 @@ function printGhsSecondaryLabel(stt, layoutMode = 'STD_12') {
       `</div>`
     : `<div style="font-size:4.2pt; font-weight:800; color:#059669; background:#ecfdf5; border:0.5px solid #a7f3d0; padding:2px 4px; border-radius:2px; text-align:center;">Không nhãn GHS</div>`;
 
-  // 4. Biểu tượng PPE ISO 7010 (Cột phải - Ngăn dưới: đồng bộ kích thước với GHS & căn giữa số lẻ)
   const ppeCount = Math.min(ppeItems.length, 6);
   const ppeSize = ppeCount === 1 ? '9.2mm' : (ppeCount === 2 ? '7.8mm' : (ppeCount <= 4 ? '5.2mm' : '4.6mm'));
   const ppeWrapStyle = ppeCount >= 5
@@ -8998,115 +9163,130 @@ function printGhsSecondaryLabel(stt, layoutMode = 'STD_12') {
     : `<div style="font-size:3.9pt; color:#334155; text-align:center; line-height:1.15;">${esc(c.ppe)}</div>`;
 
   const fullNameText = `[${esc(c.fc)}] ${esc(c.name)}`;
-  const nameFontSize = fullNameText.length > 48 ? '5.1pt' : '5.7pt';
+  const nameFontSize = fullNameText.length > 52 ? '5.9pt' : (fullNameText.length > 36 ? '6.5pt' : '7.1pt');
   const fullLoc = esc(c.location || 'Chưa phân kho');
   const shortApp = esc((c.appearance || 'Liquid').split(' (')[0]);
 
-  const singleLabelHtml = `
-    <div class="ghs-diecut-cell">
-      <div class="ghs-exec-card">
-        <!-- TẦNG 1A: THANH THƯƠNG HIỆU FUCHUN + TÍN HIỆU GHS + PHÂN KHU -->
-        <div class="ghs-exec-topbar">
-          <div class="ghs-exec-brand">
-            <img src="https://cdn.upanhlaylink.com/i/5IQL0isu.png" alt="FUCHUN" />
-            <span style="font-size:4.4pt; font-weight:800; letter-spacing:0.02em; white-space:nowrap;">FUCHUN CORPORATION • TEM PHỤ AN TOÀN GHS</span>
+  return `
+    <div class="ghs-exec-card">
+      <div class="ghs-exec-topbar">
+        <div class="ghs-exec-brand">
+          <img src="https://cdn.upanhlaylink.com/i/5IQL0isu.png" alt="FUCHUN" />
+          <span style="font-size:4.4pt; font-weight:800; letter-spacing:0.02em; white-space:nowrap;">FUCHUN CORPORATION • TEM PHỤ AN TOÀN GHS</span>
+        </div>
+        <div class="ghs-exec-badges">
+          <span class="ghs-exec-sig" style="${signalStyle}">${signalText}</span>
+        </div>
+      </div>
+
+      <div class="ghs-exec-title-band">
+        <div class="ghs-exec-chem-title" style="font-size:${nameFontSize};">${fullNameText}</div>
+        <div class="ghs-exec-meta-stack">
+          <div class="ghs-exec-meta-line">
+            <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"><b>NCC:</b> ${esc(c.supplier || 'N/A')} • <b>QC:</b> ${esc(c.quantity || '1 Can')} (${shortApp}) • <b>Kho:</b> ${fullLoc}</span>
           </div>
-          <div class="ghs-exec-badges">
-            <span class="ghs-exec-sig" style="${signalStyle}">${signalText}</span>
-            <span class="ghs-exec-zone" style="color:${z.color} !important;">${z.short}</span>
+        </div>
+      </div>
+
+      <div class="ghs-exec-body">
+        <div class="ghs-exec-left" style="font-size:${bodyFontSize};">
+          <div class="ghs-exec-row">
+            <div class="ghs-sec-hdr hdr-comp" style="display:block; margin-bottom:0.8px;">${ICONS_SVG.comp} THÀNH PHẦN :</div>
+            <div style="color:#0f172a; font-weight:600; display:flex; flex-direction:column; gap:0.5px; padding-left:2.6mm;">${compRowsHtml}</div>
+          </div>
+          <div class="ghs-exec-row">
+            <div class="ghs-sec-hdr hdr-warn" style="display:block; margin-bottom:0.8px;">${ICONS_SVG.warn} CẢNH BÁO NGUY HẠI :</div>
+            <div style="color:#1e293b; padding-left:2.6mm;">. ${esc(hazardText)}</div>
+          </div>
+          <div class="ghs-exec-row">
+            <div class="ghs-sec-hdr hdr-aid" style="display:block; margin-bottom:0.8px;">${ICONS_SVG.aid} SƠ CỨU KHẨN CẤP :</div>
+            <div style="color:#1e293b; display:flex; flex-direction:column; gap:0.6px; padding-left:2.6mm;">
+              <div>. <b>Hít phải :</b> ${esc(faInhalation)}</div>
+              <div>. <b>Tiếp xúc da :</b> ${esc(faSkin)}</div>
+              <div>. <b>Bắn vào mắt :</b> ${esc(faEye)}</div>
+              <div>. <b>Nuốt phải :</b> ${esc(faIngestion)}</div>
+            </div>
+          </div>
+          <div class="ghs-exec-row">
+            <div class="ghs-sec-hdr hdr-fire" style="display:block; margin-bottom:0.8px;">${ICONS_SVG.fire} QUY TRÌNH XỬ LÝ SỰ CỐ TRÀN ĐỔ / CHÁY NỔ :</div>
+            <div style="color:${isFlammable ? '#7f1d1d' : '#1e293b'}; font-weight:${isFlammable ? '600' : '400'}; padding-left:2.6mm;">. ${esc(emergencyProcText)}</div>
           </div>
         </div>
 
-        <!-- TẦNG 1B: TÊN HÓA CHẤT & DẢI THÔNG SỐ ĐỊNH DANH 2 DÒNG -->
-        <div class="ghs-exec-title-band">
-          <div class="ghs-exec-chem-title" style="font-size:${nameFontSize};">${fullNameText}</div>
-          <div class="ghs-exec-meta-stack">
-            <div class="ghs-exec-meta-line">
-              <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"><b>NCC:</b> ${esc(c.supplier || 'N/A')} • <b>QC:</b> ${esc(c.quantity || '1 Can')} (${shortApp})</span>
-              <span style="white-space:nowrap; flex-shrink:0;"><b>Hạn MSDS:</b> <b style="color:${msdsInfo.cls === 'msds-expired' ? '#dc2626' : '#059669'};">${msdsInfo.expiryStr}</b></span>
-            </div>
-            <div class="ghs-exec-meta-line">
-              <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"><b>Kho:</b> ${fullLoc}</span>
-              <span style="white-space:nowrap; flex-shrink:0; color:#475569;"><b>Cập nhật:</b> ${esc(c.msdsDate || 'N/A')}</span>
-            </div>
+        <div class="ghs-exec-right">
+          <div class="ghs-exec-picto-box">
+            <div class="ghs-exec-box-cap">NGUY HẠI GHS</div>
+            ${ghsHtml}
+          </div>
+          <div class="ghs-exec-ppe-box">
+            <div class="ghs-exec-box-cap">BẢO HỘ PPE</div>
+            ${ppeHtml}
           </div>
         </div>
+      </div>
 
-        <!-- TẦNG 2: THÂN CHÍNH 2 CỘT (NỘI DUNG AN TOÀN | BIỂU TƯỢNG TRỰC QUAN) -->
-        <div class="ghs-exec-body">
-          <div class="ghs-exec-left" style="font-size:${bodyFontSize};">
-            <div class="ghs-exec-row">
-              <span class="ghs-sec-hdr hdr-comp">${ICONS_SVG.comp} THÀNH PHẦN:</span>
-              <span style="color:#0f172a; font-weight:600;">${esc(fullCompList)}</span>
-            </div>
-            <div class="ghs-exec-row">
-              <span class="ghs-sec-hdr hdr-warn">${ICONS_SVG.warn} CẢNH BÁO NGUY HẠI:</span>
-              <span style="color:#1e293b;">${esc(hazardText)}</span>
-            </div>
-            <div class="ghs-exec-row">
-              <span class="ghs-sec-hdr hdr-aid">${ICONS_SVG.aid} SƠ CỨU KHẨN CẤP:</span>
-              <span style="color:#1e293b;">
-                <b>Hít phải hơi:</b> ${esc(faInhalation)}
-                <b>Tiếp xúc da:</b> ${esc(faSkin)}
-                <b>Bắn vào mắt:</b> ${esc(faEye)}
-                <b>Nuốt phải:</b> ${esc(faIngestion)}
-              </span>
-            </div>
-            <div class="ghs-exec-row">
-              <span class="ghs-sec-hdr hdr-fire">${ICONS_SVG.fire} QUY TRÌNH XỬ LÝ SỰ CỐ TRÀN ĐỔ / CHÁY NỔ:</span>
-              <span style="color:${isFlammable ? '#7f1d1d' : '#1e293b'}; font-weight:${isFlammable ? '600' : '400'};">${esc(emergencyProcText)}</span>
-            </div>
-          </div>
-
-          <div class="ghs-exec-right">
-            <div class="ghs-exec-picto-box">
-              <div class="ghs-exec-box-cap">NGUY HẠI GHS</div>
-              ${ghsHtml}
-            </div>
-            <div class="ghs-exec-ppe-box">
-              <div class="ghs-exec-box-cap">BẢO HỘ PPE</div>
-              ${ppeHtml}
-            </div>
-          </div>
-        </div>
-
-        <!-- TẦNG 3: THANH KIỂM SOÁT RỦI RO & SỐ KHẨN CẤP -->
-        <div class="ghs-exec-footer">
-          <span><b>Rủi ro:</b> ${rk.score}đ (${rk.label}) • <b>Dùng:</b> ${esc(c.usage || 'N/A')} • <b>BP:</b> ${esc(c.dept || 'KHO')}</span>
-          <span><b>Khẩn cấp:</b> PCCC 114 • Cấp cứu 115</span>
-        </div>
+      <div class="ghs-exec-footer">
+        <span><b>Dùng:</b> ${esc(c.usage || 'N/A')} • <b>BP:</b> ${esc(c.dept || 'KHO')}</span>
+        <span><b>Khẩn cấp:</b> PCCC 114 • Cấp cứu 115</span>
       </div>
     </div>
   `;
+}
+
+function printGhsSecondaryLabel(stt, layoutMode = 'STD_9', partnerStt = null) {
+  const c = chemicals.find(x => x.stt === stt);
+  if (!c && layoutMode !== 'A5_ALL') return;
+
+  const wrapA5Cell = (chemObj) => chemObj
+    ? `<div class="ghs-diecut-cell-a5"><div class="ghs-a5-scaler">${buildGhsInnerCardHtml(chemObj)}</div></div>`
+    : `<div class="ghs-diecut-cell-a5" style="background:#f8fafc;"></div>`;
 
   const printArea = document.getElementById('printLabelArea');
   printArea.style.display = 'block';
+  let fileTitle = c ? (c.name || c.fc || 'Tem_GHS') : 'Danh_Sach_Tem_GHS';
 
-  if (layoutMode === 'A5_2') {
+  if (layoutMode === 'A5_CURRENT') {
     setPrintPageOrientation('portrait');
-    // Tạo 2 con tem khổ A5 ngang (196.0mm x 138.0mm / tem) xếp trên & dưới trên 1 tờ A4 dọc
-    const innerCardOnly = singleLabelHtml
-      .replace('<div class="ghs-diecut-cell">', '')
-      .replace(/<\/div>\s*$/, '');
-    const a5CellHtml = `
-      <div class="ghs-diecut-cell-a5">
-        <div class="ghs-a5-scaler">${innerCardOnly}</div>
+    printArea.innerHTML = `<div class="ghs-diecut-sheet-a5">${wrapA5Cell(c)}${wrapA5Cell(c)}</div>`;
+    showToast(`Đang mở bản in A5 (2 tem [${c.fc}] trên/dưới • A4 dọc)...`);
+  } else if (layoutMode === 'A5_PAIR') {
+    const c2 = chemicals.find(x => x.stt === partnerStt);
+    if (!c2) return;
+    setPrintPageOrientation('portrait');
+    printArea.innerHTML = `<div class="ghs-diecut-sheet-a5">${wrapA5Cell(c)}${wrapA5Cell(c2)}</div>`;
+    fileTitle = `${c.fc}_${c2.fc}_Tem_GHS_A5`;
+    showToast(`Đang mở bản in ghép cặp [${c.fc}] (trên) & [${c2.fc}] (dưới)...`);
+  } else if (layoutMode === 'A5_ALL') {
+    if (!chemicals.length) {
+      alert('Danh sách hiện đang trống, chưa có hóa chất để in!');
+      return;
+    }
+    setPrintPageOrientation('portrait');
+    let sheetsHtml = '';
+    for (let i = 0; i < chemicals.length; i += 2) {
+      const topChem = chemicals[i];
+      const botChem = chemicals[i + 1] || null;
+      sheetsHtml += `<div class="ghs-diecut-sheet-a5">${wrapA5Cell(topChem)}${wrapA5Cell(botChem)}</div>`;
+    }
+    printArea.innerHTML = sheetsHtml;
+    const totalPages = Math.ceil(chemicals.length / 2);
+    fileTitle = `Tat_Ca_Tem_GHS_A5_${chemicals.length}_Ma`;
+    showToast(`Đang mở bản in toàn bộ ${chemicals.length} hóa chất (${totalPages} tờ A4 dọc)...`);
+  } else {
+    // Khổ tiêu chuẩn 9 tem / tờ A4 ngang (lưới 3x3 • 86 x 63 mm)
+    setPrintPageOrientation('landscape');
+    const stdCellHtml = `
+      <div class="ghs-diecut-cell">
+        <div class="ghs-std9-scaler">${buildGhsInnerCardHtml(c)}</div>
       </div>
     `;
-    const twoA5LabelsHtml = a5CellHtml + a5CellHtml;
-    printArea.innerHTML = `<div class="ghs-diecut-sheet-a5">${twoA5LabelsHtml}</div>`;
-    showToast(`Đang mở bản in 2 tem GHS khổ A5 ngang trên tờ A4 dọc (196 × 138 mm)...`);
-  } else {
-    setPrintPageOrientation('landscape');
-    // Tạo đủ 12 con tem (3 cột x 4 hàng = 12 tem 80.0mm x 50.0mm) trên 1 tờ A4 ngang
-    const twelveLabelsHtml = Array.from({ length: 12 }, () => singleLabelHtml).join('');
-    printArea.innerHTML = `<div class="ghs-diecut-sheet">${twelveLabelsHtml}</div>`;
-    showToast(`Đang mở bản in 12 tem GHS chuẩn công nghiệp (80.0 × 50.0 mm)...`);
+    const nineLabelsHtml = Array.from({ length: 9 }, () => stdCellHtml).join('');
+    printArea.innerHTML = `<div class="ghs-diecut-sheet">${nineLabelsHtml}</div>`;
+    showToast(`Đang mở bản in 9 tem GHS khổ lớn dễ đọc (86.0 × 63.0 mm)...`);
   }
 
   const originalTitle = document.title;
-  // Lọc bỏ ký tự đặc biệt không hợp lệ trong tên file (như dấu / trong "15KG /THÙNG")
-  const safeFileName = (c.name || c.fc || 'Tem_GHS')
+  const safeFileName = fileTitle
     .replace(/[\\/:*?"<>|]/g, '-')
     .replace(/\s+/g, ' ')
     .trim();
@@ -9216,19 +9396,38 @@ function syncAllFormSelects() {
   lucide.createIcons();
 }
 
+function syncMsdsYearPills() {
+  document.querySelectorAll('#msdsCycleSelector .msds-yr-pill').forEach(lbl => {
+    const rb = lbl.querySelector('input[type="radio"]');
+    const isChecked = rb && rb.checked;
+    lbl.style.background = isChecked ? '#2563eb' : 'transparent';
+    lbl.style.color = isChecked ? '#ffffff' : '#1d4ed8';
+    lbl.style.boxShadow = isChecked ? '0 1px 3px rgba(37, 99, 235, 0.35)' : 'none';
+  });
+}
+
 function toggleMsdsNone(isNone) {
   const dateInput = document.getElementById('fMsdsDate');
   const statusSelect = document.getElementById('fStatus');
+  const cycleBox = document.getElementById('msdsCycleSelector');
   if (isNone) {
     dateInput.value = '';
     dateInput.disabled = true;
     dateInput.style.background = '#f1f5f9';
     dateInput.style.cursor = 'not-allowed';
+    if (cycleBox) {
+      cycleBox.style.opacity = '0.45';
+      cycleBox.style.pointerEvents = 'none';
+    }
     if (statusSelect) statusSelect.value = 'Thiếu MSDS';
   } else {
     dateInput.disabled = false;
     dateInput.style.background = '#ffffff';
     dateInput.style.cursor = 'auto';
+    if (cycleBox) {
+      cycleBox.style.opacity = '1';
+      cycleBox.style.pointerEvents = 'auto';
+    }
     if (!dateInput.value) {
       dateInput.value = new Date().toISOString().split('T')[0];
     }
@@ -9236,6 +9435,7 @@ function toggleMsdsNone(isNone) {
       statusSelect.value = '';
     }
   }
+  syncMsdsYearPills();
   syncAllFormSelects();
 }
 
@@ -9343,6 +9543,10 @@ function openAddModal() {
   toggleMsdsNone(false);
   const todayStr = new Date().toISOString().split('T')[0];
   document.getElementById('fMsdsDate').value = todayStr;
+  document.querySelectorAll('input[name="formMsdsYears"]').forEach(rb => {
+    rb.checked = (rb.value === '3');
+  });
+  syncMsdsYearPills();
   document.getElementById('fAppearance').value = 'Chất lỏng (Liquid)';
   document.querySelectorAll('input[name="formQty"]').forEach(rb => {
     rb.checked = (rb.value === '1 Can');
@@ -9367,6 +9571,11 @@ function openEditModal(stt) {
   const isNoMsds = !c.msdsDate || String(c.msdsDate).trim().toLowerCase() === 'none' || c.status === 'Thiếu MSDS';
   document.getElementById('fMsdsNone').checked = isNoMsds;
   toggleMsdsNone(isNoMsds);
+  const savedYears = String(Math.min(5, Math.max(1, parseInt(c.msdsYears) || 3)));
+  document.querySelectorAll('input[name="formMsdsYears"]').forEach(rb => {
+    rb.checked = (rb.value === savedYears);
+  });
+  syncMsdsYearPills();
   if (!isNoMsds) {
     document.getElementById('fMsdsDate').value = c.msdsDate;
   }
@@ -9509,6 +9718,7 @@ function saveChemicalForm(e) {
   const cmrVal = document.getElementById('fCmr').value;
   const isMsdsNone = document.getElementById('fMsdsNone').checked;
   const msdsDateVal = isMsdsNone ? 'None' : (document.getElementById('fMsdsDate').value || 'None');
+  const msdsYearsVal = parseInt(document.querySelector('input[name="formMsdsYears"]:checked')?.value) || 3;
   const statusVal = isMsdsNone ? 'Thiếu MSDS' : document.getElementById('fStatus').value;
 
   const isMissingFlag = statusVal === 'Thiếu MSDS';
@@ -9523,6 +9733,7 @@ function saveChemicalForm(e) {
       existing.fc = document.getElementById('fFc').value.trim().toUpperCase();
       existing.name = document.getElementById('fName').value.trim();
       existing.msdsDate = msdsDateVal;
+      existing.msdsYears = msdsYearsVal;
       existing.appearance = document.getElementById('fAppearance').value;
       existing.quantity = document.querySelector('input[name="formQty"]:checked')?.value || '1 Can';
       existing.location = document.getElementById('fLoc').value;
@@ -9594,6 +9805,7 @@ function saveChemicalForm(e) {
       fc: document.getElementById('fFc').value.trim().toUpperCase(),
       name: document.getElementById('fName').value.trim(),
       msdsDate: msdsDateVal,
+      msdsYears: msdsYearsVal,
       quantity: document.querySelector('input[name="formQty"]:checked')?.value || '1 Can',
       appearance: document.getElementById('fAppearance').value,
       hazard: document.getElementById('fHazard').value.trim(),
@@ -9836,6 +10048,7 @@ document.addEventListener('keydown', (e) => {
     closeModal('chemRisksModal');
     closeModal('drumDisposalModal');
     closeModal('pdfExportModal');
+    closeModal('ghsPairPickerModal');
   }
 });
 function showToast(msg) {
@@ -10374,8 +10587,12 @@ const VI_TO_EN_DICT = {
   "Khu C: Ăn mòn / Kích ứng mạnh": "Zone C: Corrosive / Strong Irritants",
   "Khu D: Hóa chất thường / Ít nguy hại": "Zone D: General / Low Hazard",
   "Khu E: Cách ly chờ bổ sung MSDS": "Zone E: Quarantine Pending MSDS",
+  "Ngày cập nhật MSDS": "MSDS Revision Date",
+  "Hạn MSDS (1–5 năm)": "MSDS Expiry (1–5 Yrs)",
+  "Tất cả Hạn MSDS (1–5 năm)": "All MSDS Expiry (1–5 Yrs)",
   "Tất cả Hạn MSDS (3 năm)": "All MSDS Expiry (3-Yr)",
   "Cần gia hạn (Sắp/Đã hết hạn)": "Renewal Needed (Due/Expired)",
+  "Đã quá hạn MSDS": "Expired MSDS",
   "Đã quá hạn 3 năm": "Expired (> 3 Years)",
   "Sắp hết hạn (≤ 90 ngày)": "Expiring Soon (≤ 90 Days)",
   "Còn hiệu lực (> 90 ngày)": "Valid (> 90 Days)",
@@ -10604,7 +10821,22 @@ const VI_TO_EN_DICT = {
   "In tem GHS": "Print GHS Label",
   "Chọn định dạng khổ giấy in tem": "Select Label Paper Format",
   "1. Khổ A5 ngang (2 tem trên/dưới • A4 dọc)": "1. A5 Landscape (2 labels top/bottom • A4 Portrait)",
-  "2. Khổ tiêu chuẩn (12 tem / tờ A4)": "2. Standard Size (12 labels / A4 sheet)",
+  "Kích thước lớn": "Large size",
+  "/tem. Chọn chế độ bên dưới:": "/label. Select a print mode below:",
+  "In trang hiện tại (2 tem giống nhau)": "Print Current Chemical (2 identical labels)",
+  "In đúng hóa chất đang xem (trên & dưới).": "Print the currently viewed chemical (top & bottom).",
+  "Thêm hóa chất in cùng (Tem A + Tem B)": "Add Another Chemical to Pair (Label A + Label B)",
+  "Ghép thêm 1 hóa chất khác in chung 1 tờ A4.": "Pair with another chemical on the same A4 sheet.",
+  "In tất cả hóa chất trong danh sách": "Print All Chemicals in Inventory",
+  "Tự động xếp cặp 2 tem/trang cho toàn bộ kho.": "Auto-pair 2 labels/page for the entire warehouse list.",
+  "2. Khổ tiêu chuẩn (9 tem / tờ A4)": "2. Standard Size (9 labels / A4 sheet)",
+  "/tem (lưới 3×3). Chữ phóng to dễ đọc, dán can chiết & thùng vừa.": "/label (3×3 grid). Enlarged legible text for cans & medium drums.",
+  "Chọn Hóa Chất In Cùng (Khổ A5 • 2 Tem / A4)": "Select Chemical to Pair Print (A5 • 2 Labels / A4)",
+  "Tem trên:": "Top label:",
+  "• Chọn Tem dưới:": "• Select Bottom label:",
+  "In cùng": "Pair Print",
+  "Nhấp vào hóa chất bên dưới để xuất bản in 2 tem ngay.": "Click any chemical below to print the paired 2-label sheet immediately.",
+  "Hiển thị": "Showing",
   "Định vị trên Sơ đồ 2D": "Locate on 2D Map",
   "Không yêu cầu hình thoi GHS": "No GHS pictogram required",
   "Quy cách & Dạng tồn tại": "Packaging & Physical State",
@@ -11143,6 +11375,7 @@ const EN_TO_VI_DICT = Object.fromEntries(
 
 const REGEX_VI_TO_EN = [
   [/Hiển thị (\d+) \/ (\d+) hóa chất/g, "Showing $1 / $2 chemicals"],
+  [/^\/ (\d+) hóa chất$/g, "/ $1 chemicals"],
   [/Xóa lọc \((\d+)\)/g, "Reset Filters ($1)"],
   [/(\d+) mã đang cách ly/g, "$1 items quarantined"],
   [/(\d+) \/ (\d+) mã/g, "$1 / $2 items"],
@@ -11160,7 +11393,8 @@ const REGEX_VI_TO_EN = [
   [/Chọn hóa chất để thả ghim định vị \((\d+) mã\)/g, "Select chemical to pin on map ($1 items)"],
   [/Kết quả nhanh \((\d+) mã\) — Bấm để mở hồ sơ MSDS/g, "Quick results ($1 items) — Click to open MSDS dossier"],
   [/1\. Biểu đồ Khối 3D Điểm nóng Rủi ro \((.+)\)/g, "1. 3D Risk Hotspot Stacked Chart ($1)"],
-  [/2\. Hiệu lực MSDS \(3 năm\)/g, "2. MSDS Validity (3-Yr Cycle)"],
+  [/2\. Hiệu lực MSDS \(3 năm\)/g, "2. MSDS Validity (1–5 Yr Cycle)"],
+  [/Hiệu lực MSDS \(Chu kỳ (\d+) năm\)/g, "MSDS Validity ($1-Yr Cycle)"],
   [/3\. Phân bổ Khách hàng & Bộ phận/g, "3. Customer & Department Allocation"],
   [/1\. Hồ sơ Định danh & Lưu kho/g, "1. Identification & Storage Profile"],
   [/2\. Thành phần & Số CAS \((\d+) chất\)/g, "2. Components & CAS No. ($1 items)"],
@@ -11307,7 +11541,6 @@ function applyLanguageToDOM(lang) {
       el.setAttribute('placeholder', phMap[curPh]);
     }
   });
-
   // 3. Dịch toàn bộ thuộc tính title (tooltip khi rê chuột)
   document.querySelectorAll('[title]').forEach(el => {
     const origTitle = el.getAttribute('title');
@@ -11319,14 +11552,11 @@ function applyLanguageToDOM(lang) {
     }
   });
 }
-
 function setLanguage(lang) {
   currentLang = lang;
   localStorage.setItem('dkl_lang', lang);
-
   document.getElementById('btnLangVI')?.classList.toggle('active', lang === 'vi');
   document.getElementById('btnLangEN')?.classList.toggle('active', lang === 'en');
-
   // Render lại toàn bộ dữ liệu gốc rồi dịch sang ngôn ngữ đích
   renderAll();
   renderCompatibilityMatrixTable();
@@ -11334,83 +11564,69 @@ function setLanguage(lang) {
   syncAllFormSelects();
   updateLivePpeBadge();
   if (activeDrawerStt !== null) openDrawer(activeDrawerStt);
-
   applyLanguageToDOM(lang);
 }
-
 // Bọc các hàm cập nhật động để luôn giữ đúng ngôn ngữ khi thao tác
 const _origRenderAll = renderAll;
 renderAll = function() {
   _origRenderAll();
   if (currentLang === 'en') applyLanguageToDOM('en');
 };
-
 const _origOpenDrawer = openDrawer;
 openDrawer = function(stt) {
   _origOpenDrawer(stt);
   if (currentLang === 'en') applyLanguageToDOM('en');
 };
-
 const _origSelectMapZone = selectMapZone;
 selectMapZone = function(zId) {
   _origSelectMapZone(zId);
   if (currentLang === 'en') applyLanguageToDOM('en');
 };
-
 const _origRenderZones = renderZones;
 renderZones = function() {
   _origRenderZones();
   if (currentLang === 'en') applyLanguageToDOM('en');
 };
-
 const _origShowMatrixDetail = showMatrixDetail;
 showMatrixDetail = function(g1, g2, cellEl) {
   _origShowMatrixDetail(g1, g2, cellEl);
   if (currentLang === 'en') applyLanguageToDOM('en');
 };
-
 const _origCheckCompatibility = checkCompatibility;
 checkCompatibility = function() {
   _origCheckCompatibility();
   if (currentLang === 'en') applyLanguageToDOM('en');
 };
-
 const _origOpenAddModal = openAddModal;
 openAddModal = function() {
   _origOpenAddModal();
   if (currentLang === 'en') applyLanguageToDOM('en');
 };
-
 const _origOpenEditModal = openEditModal;
 openEditModal = function(stt) {
   _origOpenEditModal(stt);
   if (currentLang === 'en') applyLanguageToDOM('en');
 };
-
 const _origOpenCompatChartModal = openCompatChartModal;
 openCompatChartModal = function() {
   _origOpenCompatChartModal();
   if (currentLang === 'en') applyLanguageToDOM('en');
 };
-
 const _origInspectStdCell = inspectStdCell;
 inspectStdCell = function(rowIdx, colIdx) {
   _origInspectStdCell(rowIdx, colIdx);
   if (currentLang === 'en') applyLanguageToDOM('en');
 };
-
 const _origOpenGhsLegendModal = openGhsLegendModal;
 openGhsLegendModal = function() {
   _origOpenGhsLegendModal();
   if (currentLang === 'en') applyLanguageToDOM('en');
 };
-
 const _origOpenHazardGroupsModal = openHazardGroupsModal;
 openHazardGroupsModal = function() {
   _origOpenHazardGroupsModal();
   if (currentLang === 'en') applyLanguageToDOM('en');
 };
-
 const _origOpenChemRisksModal = openChemRisksModal;
 openChemRisksModal = function() {
   _origOpenChemRisksModal();
@@ -11427,19 +11643,16 @@ syncAllFormSelects = function() {
   _origSyncAllFormSelects();
   if (currentLang === 'en') applyLanguageToDOM('en');
 };
-
 const _origUpdateLivePpeBadge = updateLivePpeBadge;
 updateLivePpeBadge = function() {
   _origUpdateLivePpeBadge();
   if (currentLang === 'en') applyLanguageToDOM('en');
 };
-
 const _origAddComponentFormRow = addComponentFormRow;
 addComponentFormRow = function(nameVal = '', concVal = '', casVal = '', hazardCode = 'NO') {
   _origAddComponentFormRow(nameVal, concVal, casVal, hazardCode);
   if (currentLang === 'en') applyLanguageToDOM('en');
 };
-
 setRiskMode(riskMode);
 renderCompatibilityMatrixTable();
 populateCompatSelects();
